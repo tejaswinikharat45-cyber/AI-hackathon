@@ -1,0 +1,264 @@
+/* ============================================================
+   DOBARA PARTNER PORTAL - earnings.css
+   Only the Earnings section. Colours and base styles come from
+   styles.css (same orange / cream theme).
+   1. Header and filters   2. Cards, chart, breakdown
+   3. Transactions         4. Payouts and payment details
+   5. Detail drawer        6. Dialogs        7. Responsive
+   ============================================================ */
+
+.ec-hide { display: none !important; }
+.ec-page .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+
+/* ---------- 1. Header and filters ---------- */
+.ec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 18px; }
+.ec-head h1 { font-size: 34px; font-weight: 800; letter-spacing: -.7px; line-height: 1.1; }
+.ec-head p { color: var(--muted); font-weight: 600; margin-top: 6px; }
+.ec-download .ico { width: 18px; height: 18px; }
+
+.ec-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+.ec-select, .ec-input {
+  min-height: 48px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--cream);
+  font: inherit; font-size: 16px; font-weight: 700; color: var(--text); padding: 0 14px; transition: border-color .15s, box-shadow .15s;
+}
+.ec-rangesel .ec-select { min-width: 190px; }
+.ec-select:focus, .ec-input:focus, .ec-search input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .15); }
+.ec-custom { display: flex; flex-wrap: wrap; gap: 10px; }
+.ec-custom label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); }
+.ec-rangelabel { color: var(--muted); font-weight: 700; font-size: 14.5px; }
+
+/* ---------- 2. Cards, chart, breakdown ---------- */
+.ec-stats { margin-bottom: 18px; }
+.ec-stat .metric-value { font-size: 30px; }
+.ec-stat-note { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 4px; line-height: 1.3; }
+
+.ec-subtabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 999px; background: var(--card-tint); max-width: 100%; }
+.ec-subtabs button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; font-weight: 800; font-size: 15px; color: var(--forest); }
+.ec-subtabs button.on { background: var(--card); color: var(--forest); box-shadow: 0 1px 4px rgba(22, 58, 35, .14); }
+
+.ec-card { padding: 20px 22px; margin-bottom: 16px; min-width: 0; }
+.ec-card h2 { font-size: 18px; }
+.ec-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ec-sub { color: var(--muted); font-weight: 700; font-size: 13.5px; margin: 4px 0 12px; }
+.ec-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.ec-two.wide { grid-template-columns: 1.5fr 1fr; }
+
+.ec-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card-tint); }
+.ec-seg button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-weight: 800; font-size: 14px; color: var(--forest); }
+.ec-seg button.on { background: var(--cream); color: var(--forest); box-shadow: 0 1px 4px rgba(22, 58, 35, .18); }
+
+/* Chart (plain HTML and CSS bars, no chart library) */
+.ec-chart { display: flex; gap: 8px; height: 260px; }
+.ec-yaxis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 24px; font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: right; min-width: 40px; }
+.ec-plot { position: relative; flex: 1; min-width: 0; }
+.ec-grid { position: absolute; inset: 0 0 24px 0; display: flex; flex-direction: column; justify-content: space-between; }
+.ec-grid i { display: block; border-top: 1px dashed var(--line); }
+.ec-cols { position: absolute; inset: 0; display: flex; gap: 3px; }
+.ec-col { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.ec-bar {
+  position: absolute; bottom: 24px; left: 50%; width: min(72%, 44px); transform: translateX(-50%);
+  height: calc((100% - 24px) * var(--h, 0) / 100); border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, var(--orange), var(--orange-accent)); transition: filter .15s, height .3s;
+}
+.ec-col:hover .ec-bar, .ec-col:focus-visible .ec-bar { filter: brightness(.88); }
+.ec-x { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ec-x.off { visibility: hidden; }
+.ec-tip {
+  position: absolute; top: 2px; transform: translateX(-50%); z-index: 5; padding: 7px 11px; border-radius: 10px; pointer-events: none;
+  background: var(--text); color: var(--cream); font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgba(22, 58, 35, .25);
+}
+.ec-tip[hidden] { display: none; }
+.ec-chart-note { color: var(--muted); font-weight: 600; font-size: 13px; margin-top: 10px; }
+.ec-chart-note strong { color: var(--text); }
+
+/* Breakdown */
+.ec-bd > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ec-bd dt { font-weight: 700; font-size: 14.5px; }
+.ec-bd dt small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; margin-top: 1px; }
+.ec-bd dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.ec-bd .minus { color: var(--forest); }
+.ec-bd .sub { background: var(--card-tint); margin: 0 -8px; padding: 9px 8px; border-radius: 10px; border-bottom: 0; }
+.ec-bd .final { border-bottom: 0; padding-top: 12px; }
+.ec-bd .final dt { font-weight: 800; font-size: 15.5px; }
+.ec-bd .final dd { font-size: 24px; color: var(--forest); letter-spacing: -.4px; }
+.ec-bd.tight > div { padding: 7px 0; }
+.ec-bd.tight .final dd { font-size: 20px; }
+.ec-formula { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-tint); font-weight: 600; font-size: 12.5px; color: var(--forest); line-height: 1.5; overflow-wrap: anywhere; }
+.ec-formula strong { color: var(--text); font-size: 13.5px; }
+.ec-count { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 10px; }
+.ec-mock { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; color: var(--warn); background: var(--light-orange); padding: 8px 10px; border-radius: 10px; font-weight: 700; font-size: 12.5px; line-height: 1.35; }
+.ec-mock .ico { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.ec-note { color: var(--muted); font-weight: 600; font-size: 13px; margin-top: 10px; }
+.ec-empty-line { color: var(--muted); font-weight: 600; }
+
+.ec-up li a { display: grid; grid-template-columns: 90px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.ec-up li a:hover strong { color: var(--forest); }
+.ec-up em { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--warn); background: var(--warn-bg); padding: 3px 10px; border-radius: 999px; }
+.ec-up b { min-width: 70px; text-align: right; }
+.ec-more { color: var(--muted); font-weight: 700; font-size: 13px; margin-top: 8px; }
+
+/* ---------- 3. Transactions ---------- */
+.ec-search { position: relative; display: block; flex: 1 1 260px; max-width: 360px; }
+.ec-search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.ec-search input { width: 100%; min-height: 48px; padding: 0 14px 0 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--cream); font: inherit; font-size: 16px; font-weight: 600; color: var(--text); }
+
+.ec-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; }
+.ec-chips::-webkit-scrollbar { display: none; }
+.ec-chip { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 800; font-size: 14px; color: var(--forest); }
+.ec-chip span { padding: 1px 7px; border-radius: 999px; background: var(--card-tint); color: var(--forest); font-size: 12px; }
+.ec-chip.on { background: var(--tint-2); border-color: var(--orange); color: var(--forest); }
+.ec-chip.on span { background: var(--orange-dark); color: var(--forest); }
+
+.ec-table, .ec-ptable { container-type: inline-size; }
+.ec-thead, .ec-row { display: grid; grid-template-columns: 92px 64px minmax(0, 1.7fr) 78px 78px 70px 86px minmax(130px, auto); gap: 12px; align-items: center; }
+.ec-thead { padding: 8px 14px; color: var(--muted); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--line); }
+.ec-thead .r { text-align: right; }
+.ec-row, .ec-prow { padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; border-radius: 12px; transition: background .15s; }
+.ec-row:hover, .ec-prow:hover { background: var(--tint); }
+.ec-row.selected { background: var(--tint-2); }
+.ec-row:focus-visible, .ec-prow:focus-visible { outline: 3px solid var(--orange-accent); }
+.ec-c { min-width: 0; font-weight: 600; font-size: 14.5px; }
+.ec-c.num { text-align: right; font-weight: 700; }
+.ec-c.net { font-weight: 800; }
+.ec-c.who strong { display: block; }
+.ec-c.who small { display: block; color: var(--muted); font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-c.status { display: flex; flex-wrap: wrap; gap: 4px; }
+.ec-c::before { display: none; }
+.ec-more-btn { width: 100%; margin-top: 12px; }
+
+.ec-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.s-pending { background: var(--warn-bg); color: var(--warn); }
+.s-paid, .p-paid { background: var(--success-bg); color: var(--success); }
+.s-processing, .p-processing { background: var(--info-bg); color: var(--info); }
+.s-adjusted { background: var(--neutral-bg); color: var(--neutral); }
+.s-refunded, .p-failed { background: var(--error-bg); color: var(--error); }
+.p-scheduled { background: var(--neutral-bg); color: var(--neutral); }
+
+.ec-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 36px 16px; }
+.ec-empty p { color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+
+/* ---------- 4. Payouts and payment details ---------- */
+.ec-pcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.ec-request { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ec-request p { color: var(--forest); font-weight: 600; margin-top: 4px; max-width: 560px; }
+.ec-request .btn { min-height: 50px; }
+.ec-request .btn:disabled { opacity: .45; cursor: not-allowed; }
+.ec-pthead, .ec-prow { display: grid; grid-template-columns: 90px minmax(100px, 1fr) 90px 70px minmax(110px, 1.2fr) 100px; gap: 12px; align-items: center; }
+.ec-pthead { padding: 8px 14px; color: var(--muted); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--line); margin-top: 10px; }
+.ec-pthead .r { text-align: right; }
+.ec-pd > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ec-pd dt { color: var(--muted); font-weight: 600; font-size: 14px; }
+.ec-pd dd { margin: 0; font-weight: 800; text-align: right; font-size: 14.5px; }
+.ec-pay .btn { width: 100%; margin-top: 14px; min-height: 48px; }
+.ec-pay .btn .ico { width: 18px; height: 18px; }
+
+/* ---------- 5. Detail drawer ---------- */
+.ec-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(480px, 100vw);
+  display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px rgba(22, 58, 35, .18); transform: translateX(105%); visibility: hidden;
+  transition: transform .25s ease, visibility 0s .25s;
+}
+.ec-drawer.open { transform: none; visibility: visible; transition: transform .25s ease; }
+.ec-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(22, 58, 35, .45); }
+.ec-scrim[hidden] { display: none; }
+body.ec-lock { overflow: hidden; }
+.ec-dhead { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.ec-dhead > div { flex: 1; min-width: 0; }
+.ec-dhead h2 { font-size: 19px; }
+.ec-dhead small { color: var(--muted); font-weight: 600; }
+.ec-ic-back { display: none; }
+.ec-close .ico { width: 22px; height: 22px; }
+.ec-dbody { flex: 1; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+.ec-block { padding: 14px 16px; margin-bottom: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.ec-block h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.ec-dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.ec-dl > div:last-child { border-bottom: 0; }
+.ec-dl dt { color: var(--muted); font-weight: 600; font-size: 14px; flex: none; }
+.ec-dl dd { margin: 0; font-weight: 800; text-align: right; font-size: 14.5px; min-width: 0; overflow-wrap: anywhere; }
+.ec-dl dd.big { font-size: 20px; color: var(--forest); }
+.ec-its { margin-top: 8px; }
+.ec-its li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-weight: 700; font-size: 14.5px; }
+.ec-link { display: inline-flex; align-items: center; gap: 6px; margin: 4px 16px 8px 0; min-height: 40px; color: var(--forest); font-weight: 800; font-size: 14px; }
+.ec-link:hover { text-decoration: underline; }
+.ec-link .ico { width: 16px; height: 16px; }
+.ec-linkbtn { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--forest); font-weight: 800; font-size: 14.5px; text-decoration: underline; }
+.ec-demo { display: block; width: 100%; margin-top: 8px; min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--orange-light); background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; }
+.ec-demo:hover { background: var(--card-tint); color: var(--forest); }
+.ec-plist li button { display: grid; grid-template-columns: 82px 1fr auto auto; gap: 10px; align-items: center; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-weight: 600; font-size: 14px; }
+.ec-plist li button:hover strong { color: var(--forest); }
+.ec-plist em { font-style: normal; color: var(--muted); font-size: 12.5px; }
+.ec-plist span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-total { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 700; }
+.ec-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ec-steps .btn { flex: 1 1 150px; min-height: 48px; }
+.ec-foot { text-align: center; margin-top: 18px; }
+
+/* ---------- 6. Dialogs ---------- */
+.ec-modal { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 24px 60px rgba(22, 58, 35, .35); }
+.ec-modal::backdrop { background: rgba(22, 58, 35, .5); }
+.ec-modal h2 { font-size: 20px; }
+.ec-modal > form > p { color: var(--muted); font-weight: 600; margin: 8px 0 12px; }
+.ec-f { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-weight: 800; font-size: 14px; }
+.ec-input { width: 100%; font-weight: 600; }
+.ec-error { color: var(--forest); font-weight: 700; font-size: 13.5px; margin-top: 10px; min-height: 0; }
+.ec-error:empty { display: none; }
+.ec-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.ec-modal-actions .btn { flex: 1; }
+
+/* ---------- 7. Responsive ---------- */
+@media (min-width: 1280px) {
+  .ec-page.has-drawer { margin-right: 450px; }
+}
+
+/* the table becomes cards when it is not wide enough (the drawer takes space too) */
+@container (max-width: 860px) {
+  .ec-thead, .ec-pthead { display: none; }
+  .ec-row, .ec-prow { grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .ec-c.who, .ec-c.status { grid-column: 1 / -1; }
+  .ec-c.num { text-align: left; }
+  .ec-c.num::before, .ec-prow .ec-c::before { display: block; content: attr(data-label); color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .3px; }
+  .ec-c.date::before { display: block; content: attr(data-label); color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .3px; }
+  .ec-c.id strong { font-size: 16px; }
+}
+
+@media (max-width: 1099px) {
+  .ec-head h1 { font-size: 30px; }
+  .ec-stats { grid-template-columns: repeat(2, 1fr); }
+  .ec-two, .ec-two.wide { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+  .ec-head { flex-direction: column; align-items: stretch; }
+  .ec-head h1 { font-size: 26px; }
+  .ec-download { width: 100%; min-height: 50px; }
+  .ec-rangesel, .ec-rangesel .ec-select { width: 100%; }
+  .ec-custom { width: 100%; }
+  .ec-custom label { flex: 1 1 100%; }
+  .ec-custom .ec-select { flex: 1; }
+
+  #ec-summary { gap: 10px; }
+  #ec-summary .metric { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; padding: 14px; }
+  #ec-summary .metric-icon { width: 40px; height: 40px; margin-bottom: 8px; }
+  #ec-summary .metric-icon .ico { width: 20px; height: 20px; }
+  #ec-summary .metric-value { font-size: 24px; }
+  #ec-summary .metric-label { font-size: 13px; }
+
+  .ec-subtabs { display: flex; width: 100%; }
+  .ec-subtabs button { flex: 1; padding: 0 8px; }
+  .ec-card { padding: 16px; }
+  .ec-chart { height: 220px; }
+  .ec-pcards { grid-template-columns: 1fr; gap: 10px; }
+  .ec-search { max-width: none; flex-basis: 100%; }
+  .ec-request .btn { width: 100%; }
+  .ec-up li a { grid-template-columns: 1fr auto; row-gap: 2px; }
+  .ec-up li a span { grid-column: 1; grid-row: 2; font-size: 13px; color: var(--muted); }
+  .ec-up li a em { grid-column: 2; grid-row: 1; }
+  .ec-up li a b { grid-column: 2; grid-row: 2; }
+
+  .ec-drawer { width: 100vw; border-left: 0; }
+  .ec-ic-back { display: inline; }
+  .ec-ic-x { display: none; }
+  .ec-dbody { padding: 14px; }
+  .ec-modal-actions { flex-direction: column-reverse; }
+}

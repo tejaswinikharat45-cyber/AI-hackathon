@@ -1,0 +1,110 @@
+{
+  "options": {
+    "categories": [
+      { "name": "Bakery", "emoji": "🥐", "tone": ["#FFE3C2", "#FFC78F"] },
+      { "name": "Meals", "emoji": "🍛", "tone": ["#FFE9C9", "#FFD08A"] },
+      { "name": "Fast Food", "emoji": "🍕", "tone": ["#FFE0CC", "#FFB98F"] },
+      { "name": "Desserts", "emoji": "🍰", "tone": ["#FFE2D6", "#FFBFA3"] },
+      { "name": "Snacks", "emoji": "🥨", "tone": ["#FFEBCB", "#FFD59A"] },
+      { "name": "Beverages", "emoji": "🥤", "tone": ["#FFE8D2", "#FFCBA0"] },
+      { "name": "Other", "emoji": "🍽️", "tone": ["#FFEBD8", "#FFD3AE"] }
+    ],
+    "units": [
+      { "value": "item", "label": "Individual item", "one": "item", "many": "items" },
+      { "value": "box", "label": "Box", "one": "box", "many": "boxes" },
+      { "value": "pack", "label": "Pack", "one": "pack", "many": "packs" },
+      { "value": "portion", "label": "Portion", "one": "portion", "many": "portions" },
+      { "value": "kg", "label": "Kg", "one": "kg", "many": "kg" },
+      { "value": "other", "label": "Other", "one": "unit", "many": "units" }
+    ],
+    "tags": [
+      { "value": "vegetarian", "label": "Vegetarian" },
+      { "value": "vegan", "label": "Vegan" },
+      { "value": "egg", "label": "Contains Egg" },
+      { "value": "nonveg", "label": "Non-Vegetarian" }
+    ],
+    "allergens": ["Milk", "Gluten", "Nuts", "Soy", "Eggs", "Other"]
+  },
+  "listings": [
+    {
+      "id": "l1", "name": "Belgian Chocolate Brownie Box", "category": "Desserts", "emoji": "🍫",
+      "description": "Fudgy brownies baked this morning, six pieces per box.",
+      "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs", "Nuts"], "allergenOther": "",
+      "originalPrice": 180, "price": 90, "quantity": 8, "reserved": 4, "unit": "box",
+      "pickupOffsetDays": 0, "pickupStart": "18:00", "pickupEnd": "20:00",
+      "readyMode": "now", "readyAt": "", "instructions": "Collect from the counter and mention your Dobara order ID.",
+      "preparedTime": "09:30", "bestBefore": "21:00", "storage": "Keep in a cool, dry place.", "allergenNotes": "",
+      "status": "active", "createdHoursAgo": 3
+    },
+    {
+      "id": "l2", "name": "Butter Croissant Pack", "category": "Bakery", "emoji": "🥐",
+      "description": "Four flaky butter croissants.",
+      "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten"], "allergenOther": "",
+      "originalPrice": 240, "price": 120, "quantity": 6, "reserved": 5, "unit": "pack",
+      "pickupOffsetDays": 0, "pickupStart": "17:30", "pickupEnd": "19:00",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "active", "createdHoursAgo": 5
+    },
+    {
+      "id": "l3", "name": "Grilled Veg Sandwich Box", "category": "Fast Food", "emoji": "🥪",
+      "description": "Two grilled sandwiches with mint chutney.",
+      "tags": ["vegetarian"], "allergens": ["Gluten", "Milk"], "allergenOther": "",
+      "originalPrice": 160, "price": 80, "quantity": 10, "reserved": 2, "unit": "box",
+      "pickupOffsetDays": 0, "pickupStart": "19:00", "pickupEnd": "20:30",
+      "readyMode": "time", "readyAt": "18:45", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "active", "createdHoursAgo": 2
+    },
+    {
+      "id": "l4", "name": "Margherita Pizza Slices", "category": "Fast Food", "emoji": "🍕",
+      "description": "Wood-fired margherita, sold by the slice.",
+      "tags": ["vegetarian"], "allergens": ["Gluten", "Milk"], "allergenOther": "",
+      "originalPrice": 120, "price": 60, "quantity": 12, "reserved": 6, "unit": "portion",
+      "pickupOffsetDays": 0, "pickupStart": "18:30", "pickupEnd": "20:00",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "active", "createdHoursAgo": 1
+    },
+    {
+      "id": "l5", "name": "Chicken Puff Pack", "category": "Snacks", "emoji": "🥟",
+      "description": "Three spicy chicken puffs.",
+      "tags": ["nonveg", "egg"], "allergens": ["Gluten"], "allergenOther": "",
+      "originalPrice": 150, "price": 75, "quantity": 5, "reserved": 1, "unit": "pack",
+      "pickupOffsetDays": 0, "pickupStart": "18:00", "pickupEnd": "19:30",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "paused", "createdHoursAgo": 8
+    },
+    {
+      "id": "l6", "name": "Blueberry Muffin Box", "category": "Bakery", "emoji": "🧁",
+      "description": "Four soft blueberry muffins.",
+      "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs"], "allergenOther": "",
+      "originalPrice": 200, "price": 100, "quantity": 0, "reserved": 8, "unit": "box",
+      "pickupOffsetDays": 0, "pickupStart": "17:00", "pickupEnd": "19:00",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "soldout", "createdHoursAgo": 10
+    },
+    {
+      "id": "l7", "name": "Tiramisu Cup", "category": "Desserts", "emoji": "🍮",
+      "description": "Classic coffee tiramisu in a cup.",
+      "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs"], "allergenOther": "",
+      "originalPrice": 220, "price": 110, "quantity": 6, "reserved": 0, "unit": "item",
+      "pickupOffsetDays": 1, "pickupStart": "12:00", "pickupEnd": "14:00",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "Keep refrigerated.", "allergenNotes": "",
+      "status": "draft", "createdHoursAgo": 20
+    },
+    {
+      "id": "l8", "name": "Masala Chai Flask", "category": "Beverages", "emoji": "☕",
+      "description": "",
+      "tags": [], "allergens": [], "allergenOther": "",
+      "originalPrice": null, "price": null, "quantity": null, "reserved": 0, "unit": "other",
+      "pickupOffsetDays": 0, "pickupStart": "18:00", "pickupEnd": "20:00",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "draft", "createdHoursAgo": 30
+    }
+  ]
+}

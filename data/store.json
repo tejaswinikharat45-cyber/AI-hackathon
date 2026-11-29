@@ -1,0 +1,2026 @@
+{
+ "finance": {
+  "platformFeeRate": 0.1,
+  "payoutWeekday": 1,
+  "note": "Illustrative mock values. Not Dobara's real commercial terms."
+ },
+ "payment": {
+  "holder": "The Bake House",
+  "bank": "HDFC Bank",
+  "last4": "4821",
+  "bankCode": "HDFC",
+  "method": "Bank transfer (NEFT)"
+ },
+ "partners": [
+  {
+   "id": "p1",
+   "name": "Ravi Kumar",
+   "phone": "+91 98110 22334",
+   "rating": 4.8,
+   "trips": 1240,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Honda Activa",
+   "vehicleNumber": "DL 3S AB 4521"
+  },
+  {
+   "id": "p2",
+   "name": "Sanjay Yadav",
+   "phone": "+91 99900 11872",
+   "rating": 4.6,
+   "trips": 860,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Hero Splendor",
+   "vehicleNumber": "DL 8S CD 7710"
+  },
+  {
+   "id": "p3",
+   "name": "Imran Qureshi",
+   "phone": "+91 98732 66190",
+   "rating": 4.9,
+   "trips": 2105,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "TVS Jupiter",
+   "vehicleNumber": "DL 1S EF 3098"
+  },
+  {
+   "id": "p4",
+   "name": "Deepak Chauhan",
+   "phone": "+91 97110 45821",
+   "rating": 4.7,
+   "trips": 980,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Bajaj Pulsar",
+   "vehicleNumber": "DL 5S GH 6644"
+  },
+  {
+   "id": "p5",
+   "name": "Mohan Lal",
+   "phone": "+91 98213 70456",
+   "rating": 4.5,
+   "trips": 540,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Honda Shine",
+   "vehicleNumber": "DL 7S JK 9012"
+  },
+  {
+   "id": "p6",
+   "name": "Arjun Kumar",
+   "phone": "+91 99110 58234",
+   "rating": 4.8,
+   "trips": 1530,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Suzuki Access",
+   "vehicleNumber": "DL 2S LM 1187"
+  },
+  {
+   "id": "p7",
+   "name": "Vishal Rana",
+   "phone": "+91 98990 37716",
+   "rating": 4.4,
+   "trips": 410,
+   "vehicleType": "Two-wheeler",
+   "vehicleModel": "Hero Splendor",
+   "vehicleNumber": "DL 4S NP 5530"
+  },
+  {
+   "id": "p8",
+   "name": "Sunil Das",
+   "phone": "+91 97180 22906",
+   "rating": 4.7,
+   "trips": 690,
+   "vehicleType": "Bicycle",
+   "vehicleModel": "Hero Lectro e-cycle",
+   "vehicleNumber": "No plate"
+  },
+  {
+   "id": "p9",
+   "name": "Anil Meena",
+   "phone": "+91 98100 90345",
+   "rating": 4.6,
+   "trips": 320,
+   "vehicleType": "Bicycle",
+   "vehicleModel": "Hero Lectro e-cycle",
+   "vehicleNumber": "No plate"
+  }
+ ],
+ "catalog": [
+  {
+   "name": "Chocolate Brownie",
+   "emoji": "🍫",
+   "original": 140,
+   "price": 90
+  },
+  {
+   "name": "Butter Croissant",
+   "emoji": "🥐",
+   "original": 120,
+   "price": 69
+  },
+  {
+   "name": "Veg Club Sandwich",
+   "emoji": "🥪",
+   "original": 160,
+   "price": 95
+  },
+  {
+   "name": "Chicken Biryani",
+   "emoji": "🍛",
+   "original": 280,
+   "price": 170
+  },
+  {
+   "name": "Masala Dosa",
+   "emoji": "🥞",
+   "original": 120,
+   "price": 70
+  },
+  {
+   "name": "Idli Sambar Box",
+   "emoji": "🍚",
+   "original": 100,
+   "price": 60
+  },
+  {
+   "name": "Margherita Pizza",
+   "emoji": "🍕",
+   "original": 320,
+   "price": 190
+  },
+  {
+   "name": "Garlic Bread",
+   "emoji": "🥖",
+   "original": 140,
+   "price": 80
+  },
+  {
+   "name": "Red Velvet Pastry",
+   "emoji": "🍰",
+   "original": 110,
+   "price": 65
+  },
+  {
+   "name": "Blueberry Muffin",
+   "emoji": "🧁",
+   "original": 100,
+   "price": 60
+  },
+  {
+   "name": "Paneer Tikka Roll",
+   "emoji": "🌯",
+   "original": 180,
+   "price": 110
+  },
+  {
+   "name": "Veg Samosa (2 pcs)",
+   "emoji": "🥟",
+   "original": 60,
+   "price": 35
+  },
+  {
+   "name": "Black Forest Slice",
+   "emoji": "🎂",
+   "original": 130,
+   "price": 75
+  },
+  {
+   "name": "Hakka Noodles",
+   "emoji": "🍜",
+   "original": 190,
+   "price": 115
+  },
+  {
+   "name": "Veg Puff",
+   "emoji": "🥧",
+   "original": 50,
+   "price": 30
+  }
+ ],
+ "people": [
+  "Aarav Kapoor",
+  "Diya Malhotra",
+  "Vihaan Arora",
+  "Ira Bhatia",
+  "Reyansh Sethi",
+  "Anika Rathore",
+  "Kabir Chopra",
+  "Myra Gill",
+  "Arnav Dutta",
+  "Saanvi Mishra",
+  "Krish Grover",
+  "Navya Khanna",
+  "Rudra Bajaj",
+  "Tara Sinha",
+  "Dhruv Ahuja",
+  "Kiara Walia",
+  "Ayaan Lamba",
+  "Zara Qureshi",
+  "Shaurya Vohra",
+  "Pari Nanda",
+  "Ishaan Tandon",
+  "Aditi Rawat",
+  "Vivaan Bedi",
+  "Sia Mathur",
+  "Neil D'Souza",
+  "Rhea Fernandes",
+  "Yuvraj Dhillon",
+  "Mahi Saxena",
+  "Om Prakash",
+  "Charu Jain"
+ ],
+ "addresses": [
+  "B-24, Hauz Khas Enclave, New Delhi",
+  "H-9, Greater Kailash II, New Delhi",
+  "Flat 204, Saket Residency, New Delhi",
+  "C-31, Defence Colony, New Delhi",
+  "17, Shahpur Jat, New Delhi",
+  "D-6, Malviya Nagar, New Delhi",
+  "Tower B, Vasant Kunj, New Delhi",
+  "F-12, Safdarjung Enclave, New Delhi",
+  "A-3, Green Park, New Delhi",
+  "R-8, Lajpat Nagar I, New Delhi",
+  "45, Munirka Village, New Delhi",
+  "E-14, Kalkaji, New Delhi"
+ ],
+ "incoming": [
+  {
+   "customer": "Meera Kapoor",
+   "phone": "98101 44720",
+   "type": "delivery",
+   "prepMinutes": 15,
+   "items": [
+    {
+     "name": "Butter Croissant",
+     "emoji": "🥐",
+     "qty": 3,
+     "original": 120,
+     "price": 69
+    },
+    {
+     "name": "Blueberry Muffin",
+     "emoji": "🧁",
+     "qty": 1,
+     "original": 100,
+     "price": 60
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "J-14, Saket, New Delhi",
+   "distanceKm": 2.1
+  },
+  {
+   "customer": "Siddharth Rao",
+   "phone": "99710 58832",
+   "type": "pickup",
+   "prepMinutes": 20,
+   "items": [
+    {
+     "name": "Margherita Pizza",
+     "emoji": "🍕",
+     "qty": 2,
+     "original": 320,
+     "price": 190
+    }
+   ],
+   "instructions": "Will pick up after 6.",
+   "payment": {
+    "method": "Cash",
+    "paid": false
+   }
+  },
+  {
+   "customer": "Tanvi Shah",
+   "phone": "98730 12096",
+   "type": "delivery",
+   "prepMinutes": 12,
+   "items": [
+    {
+     "name": "Chocolate Brownie",
+     "emoji": "🍫",
+     "qty": 4,
+     "original": 140,
+     "price": 90
+    }
+   ],
+   "instructions": "Gift packing if possible.",
+   "payment": {
+    "method": "Card",
+    "paid": true
+   },
+   "address": "J-14, Saket, New Delhi",
+   "distanceKm": 2.1
+  },
+  {
+   "customer": "Yash Agarwal",
+   "phone": "97180 66431",
+   "type": "pickup",
+   "prepMinutes": 18,
+   "items": [
+    {
+     "name": "Veg Club Sandwich",
+     "emoji": "🥪",
+     "qty": 2,
+     "original": 160,
+     "price": 95
+    },
+    {
+     "name": "Veg Samosa (2 pcs)",
+     "emoji": "🥟",
+     "qty": 2,
+     "original": 60,
+     "price": 35
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   }
+  }
+ ],
+ "orders": [
+  {
+   "id": "DB-1050",
+   "customer": "Aman Verma",
+   "phone": "98100 55123",
+   "type": "delivery",
+   "status": "new",
+   "day": 0,
+   "minsAgo": 1,
+   "prepMinutes": 25,
+   "items": [
+    {
+     "name": "Chicken Biryani",
+     "emoji": "🍛",
+     "qty": 1,
+     "original": 280,
+     "price": 170
+    }
+   ],
+   "instructions": "Extra raita please.",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "D-19, Sarvodaya Enclave, New Delhi",
+   "distanceKm": 1.7,
+   "events": {}
+  },
+  {
+   "id": "DB-1049",
+   "customer": "Priya Nair",
+   "phone": "99887 76655",
+   "type": "pickup",
+   "status": "new",
+   "day": 0,
+   "minsAgo": 9,
+   "prepMinutes": 12,
+   "items": [
+    {
+     "name": "Veg Club Sandwich",
+     "emoji": "🥪",
+     "qty": 2,
+     "original": 160,
+     "price": 95
+    },
+    {
+     "name": "Veg Puff",
+     "emoji": "🥧",
+     "qty": 2,
+     "original": 50,
+     "price": 30
+    }
+   ],
+   "instructions": "Will arrive around 1:15 PM.",
+   "payment": {
+    "method": "Cash",
+    "paid": false
+   },
+   "events": {}
+  },
+  {
+   "id": "DB-1048",
+   "customer": "Rahul Sharma",
+   "phone": "98765 43210",
+   "type": "delivery",
+   "status": "new",
+   "day": 0,
+   "minsAgo": 3,
+   "prepMinutes": 15,
+   "items": [
+    {
+     "name": "Chocolate Brownie",
+     "emoji": "🍫",
+     "qty": 2,
+     "original": 140,
+     "price": 90
+    },
+    {
+     "name": "Butter Croissant",
+     "emoji": "🥐",
+     "qty": 1,
+     "original": 120,
+     "price": 69
+    }
+   ],
+   "instructions": "Please pack the brownies separately.",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "A-4, Greater Kailash I, New Delhi",
+   "distanceKm": 2.6,
+   "events": {}
+  },
+  {
+   "id": "DB-1047",
+   "customer": "Kavita Reddy",
+   "phone": "99590 31275",
+   "type": "delivery",
+   "status": "accepted",
+   "day": 0,
+   "minsAgo": 16,
+   "prepMinutes": 12,
+   "events": {
+    "accepted": 1
+   },
+   "items": [
+    {
+     "name": "Red Velvet Pastry",
+     "emoji": "🍰",
+     "qty": 3,
+     "original": 110,
+     "price": 65
+    }
+   ],
+   "instructions": "Birthday gift, please box neatly.",
+   "payment": {
+    "method": "Card",
+    "paid": true
+   },
+   "address": "H-22, Hauz Khas Enclave, New Delhi",
+   "distanceKm": 1
+  },
+  {
+   "id": "DB-1046",
+   "customer": "Mohammed Faiz",
+   "phone": "98180 90417",
+   "type": "pickup",
+   "status": "accepted",
+   "day": 0,
+   "minsAgo": 19,
+   "prepMinutes": 20,
+   "events": {
+    "accepted": 2
+   },
+   "items": [
+    {
+     "name": "Margherita Pizza",
+     "emoji": "🍕",
+     "qty": 1,
+     "original": 320,
+     "price": 190
+    },
+    {
+     "name": "Garlic Bread",
+     "emoji": "🥖",
+     "qty": 1,
+     "original": 140,
+     "price": 80
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Cash",
+    "paid": false
+   }
+  },
+  {
+   "id": "DB-1045",
+   "customer": "Sneha Iyer",
+   "phone": "97311 22846",
+   "type": "delivery",
+   "status": "accepted",
+   "day": 0,
+   "minsAgo": 22,
+   "prepMinutes": 18,
+   "events": {
+    "accepted": 1
+   },
+   "items": [
+    {
+     "name": "Masala Dosa",
+     "emoji": "🥞",
+     "qty": 2,
+     "original": 120,
+     "price": 70
+    },
+    {
+     "name": "Idli Sambar Box",
+     "emoji": "🍚",
+     "qty": 1,
+     "original": 100,
+     "price": 60
+    }
+   ],
+   "instructions": "Less spicy, please.",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "Flat 12, Mehrauli Heights, New Delhi",
+   "distanceKm": 3.8
+  },
+  {
+   "id": "DB-1044",
+   "customer": "Vikram Singh",
+   "phone": "98111 63904",
+   "type": "delivery",
+   "status": "preparing",
+   "day": 0,
+   "minsAgo": 14,
+   "prepMinutes": 15,
+   "events": {
+    "accepted": 1,
+    "preparing": 2
+   },
+   "items": [
+    {
+     "name": "Black Forest Slice",
+     "emoji": "🎂",
+     "qty": 2,
+     "original": 130,
+     "price": 75
+    },
+    {
+     "name": "Blueberry Muffin",
+     "emoji": "🧁",
+     "qty": 2,
+     "original": 100,
+     "price": 60
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "C-6, Chittaranjan Park, New Delhi",
+   "distanceKm": 4.2
+  },
+  {
+   "id": "DB-1043",
+   "customer": "Neha Gupta",
+   "phone": "98910 77281",
+   "type": "pickup",
+   "status": "preparing",
+   "day": 0,
+   "minsAgo": 22,
+   "prepMinutes": 25,
+   "events": {
+    "accepted": 1,
+    "preparing": 2
+   },
+   "items": [
+    {
+     "name": "Chicken Biryani",
+     "emoji": "🍛",
+     "qty": 2,
+     "original": 280,
+     "price": 170
+    }
+   ],
+   "instructions": "Need cutlery for two.",
+   "payment": {
+    "method": "Cash",
+    "paid": false
+   }
+  },
+  {
+   "id": "DB-1042",
+   "customer": "Arjun Mehta",
+   "phone": "98730 41562",
+   "type": "delivery",
+   "status": "preparing",
+   "day": 0,
+   "minsAgo": 40,
+   "prepMinutes": 20,
+   "events": {
+    "accepted": 1,
+    "preparing": 3
+   },
+   "items": [
+    {
+     "name": "Paneer Tikka Roll",
+     "emoji": "🌯",
+     "qty": 2,
+     "original": 180,
+     "price": 110
+    },
+    {
+     "name": "Hakka Noodles",
+     "emoji": "🍜",
+     "qty": 1,
+     "original": 190,
+     "price": 115
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "B-11, Vasant Vihar, New Delhi",
+   "distanceKm": 3.4
+  },
+  {
+   "id": "DB-1041",
+   "customer": "Fatima Sheikh",
+   "phone": "98450 33092",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 28,
+   "prepMinutes": 14,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 17,
+    "assigned": 18
+   },
+   "items": [
+    {
+     "name": "Veg Samosa (2 pcs)",
+     "emoji": "🥟",
+     "qty": 3,
+     "original": 60,
+     "price": 35
+    },
+    {
+     "name": "Butter Croissant",
+     "emoji": "🥐",
+     "qty": 2,
+     "original": 120,
+     "price": 69
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "Flat 302, Jasola Vihar Apartments, New Delhi",
+   "distanceKm": 3.1,
+   "delivery": {
+    "stage": "assigned",
+    "partner": "p2",
+    "partnerEtaMins": 14,
+    "deliveryEtaMins": null,
+    "partnerKm": 2.8,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1040",
+   "customer": "Rohan Joshi",
+   "phone": "97650 88213",
+   "type": "pickup",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 35,
+   "prepMinutes": 18,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 22
+   },
+   "items": [
+    {
+     "name": "Margherita Pizza",
+     "emoji": "🍕",
+     "qty": 1,
+     "original": 320,
+     "price": 190
+    },
+    {
+     "name": "Garlic Bread",
+     "emoji": "🥖",
+     "qty": 2,
+     "original": 140,
+     "price": 80
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Cash",
+    "paid": false
+   }
+  },
+  {
+   "id": "DB-1039",
+   "customer": "Ananya Das",
+   "phone": "98300 12945",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 45,
+   "prepMinutes": 20,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 24,
+    "assigned": 25,
+    "arriving": 32
+   },
+   "items": [
+    {
+     "name": "Masala Dosa",
+     "emoji": "🥞",
+     "qty": 3,
+     "original": 120,
+     "price": 70
+    }
+   ],
+   "instructions": "Ring the bell twice.",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "C-18, Greater Kailash II, New Delhi",
+   "distanceKm": 2.4,
+   "delivery": {
+    "stage": "arriving",
+    "partner": "p1",
+    "partnerEtaMins": 3,
+    "deliveryEtaMins": null,
+    "partnerKm": 0.6,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1038",
+   "customer": "Suresh Pillai",
+   "phone": "94470 55102",
+   "type": "delivery",
+   "status": "pickedup",
+   "day": 0,
+   "minsAgo": 55,
+   "prepMinutes": 15,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 20,
+    "pickedUp": 41,
+    "assigned": 21,
+    "arriving": 36,
+    "outForDelivery": 43
+   },
+   "items": [
+    {
+     "name": "Black Forest Slice",
+     "emoji": "🎂",
+     "qty": 1,
+     "original": 130,
+     "price": 75
+    },
+    {
+     "name": "Red Velvet Pastry",
+     "emoji": "🍰",
+     "qty": 2,
+     "original": 110,
+     "price": 65
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Card",
+    "paid": true
+   },
+   "address": "12/4, Lajpat Nagar II, New Delhi",
+   "distanceKm": 4,
+   "delivery": {
+    "stage": "outfor",
+    "partner": "p5",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": 6,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1037",
+   "customer": "Divya Menon",
+   "phone": "98860 27731",
+   "type": "delivery",
+   "status": "pickedup",
+   "day": 0,
+   "minsAgo": 40,
+   "prepMinutes": 18,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 22,
+    "pickedUp": 36,
+    "assigned": 23,
+    "arriving": 30
+   },
+   "items": [
+    {
+     "name": "Paneer Tikka Roll",
+     "emoji": "🌯",
+     "qty": 1,
+     "original": 180,
+     "price": 110
+    },
+    {
+     "name": "Hakka Noodles",
+     "emoji": "🍜",
+     "qty": 1,
+     "original": 190,
+     "price": 115
+    }
+   ],
+   "instructions": "Leave at the gate with security.",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "H-7, Saket, New Delhi",
+   "distanceKm": 1.9,
+   "delivery": {
+    "stage": "pickedup",
+    "partner": "p4",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": 25,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1036",
+   "customer": "Karan Malhotra",
+   "phone": "99710 40318",
+   "type": "delivery",
+   "status": "pickedup",
+   "day": 0,
+   "minsAgo": 70,
+   "prepMinutes": 22,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 25,
+    "pickedUp": 32,
+    "assigned": 26,
+    "arriving": 29,
+    "outForDelivery": 34
+   },
+   "items": [
+    {
+     "name": "Chicken Biryani",
+     "emoji": "🍛",
+     "qty": 2,
+     "original": 280,
+     "price": 170
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "B-204, Malviya Nagar, New Delhi",
+   "distanceKm": 2.2,
+   "delivery": {
+    "stage": "outfor",
+    "partner": "p3",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": 12,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1035",
+   "customer": "Manish Tiwari",
+   "phone": "99100 28846",
+   "type": "delivery",
+   "status": "completed",
+   "day": 0,
+   "minsAgo": 95,
+   "prepMinutes": 20,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 20,
+    "pickedUp": 26,
+    "delivered": 55,
+    "assigned": 21,
+    "arriving": 24,
+    "outForDelivery": 28,
+    "completed": 55
+   },
+   "items": [
+    {
+     "name": "Margherita Pizza",
+     "emoji": "🍕",
+     "qty": 1,
+     "original": 320,
+     "price": 190
+    },
+    {
+     "name": "Chocolate Brownie",
+     "emoji": "🍫",
+     "qty": 1,
+     "original": 140,
+     "price": 90
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "A-31, Defence Colony, New Delhi",
+   "distanceKm": 3.3,
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p3",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1034",
+   "customer": "Harpreet Kaur",
+   "phone": "98760 10954",
+   "type": "pickup",
+   "status": "completed",
+   "day": 0,
+   "minsAgo": 110,
+   "prepMinutes": 12,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 15,
+    "completed": 21
+   },
+   "items": [
+    {
+     "name": "Veg Club Sandwich",
+     "emoji": "🥪",
+     "qty": 1,
+     "original": 160,
+     "price": 95
+    },
+    {
+     "name": "Butter Croissant",
+     "emoji": "🥐",
+     "qty": 2,
+     "original": 120,
+     "price": 69
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Cash",
+    "paid": true
+   }
+  },
+  {
+   "id": "DB-1033",
+   "customer": "Ishita Banerjee",
+   "phone": "98040 66218",
+   "type": "delivery",
+   "status": "completed",
+   "day": 0,
+   "minsAgo": 150,
+   "prepMinutes": 18,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 22,
+    "pickedUp": 28,
+    "delivered": 52,
+    "assigned": 23,
+    "arriving": 26,
+    "outForDelivery": 30,
+    "completed": 52
+   },
+   "items": [
+    {
+     "name": "Idli Sambar Box",
+     "emoji": "🍚",
+     "qty": 2,
+     "original": 100,
+     "price": 60
+    },
+    {
+     "name": "Masala Dosa",
+     "emoji": "🥞",
+     "qty": 1,
+     "original": 120,
+     "price": 70
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "Block D, CR Park, New Delhi",
+   "distanceKm": 4.6,
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p2",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1032",
+   "customer": "Imran Khan",
+   "phone": "98210 74455",
+   "type": "delivery",
+   "status": "completed",
+   "day": -1,
+   "minsAgo": 420,
+   "prepMinutes": 20,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 20,
+    "pickedUp": 26,
+    "delivered": 50,
+    "assigned": 21,
+    "arriving": 24,
+    "outForDelivery": 28,
+    "completed": 50
+   },
+   "items": [
+    {
+     "name": "Chicken Biryani",
+     "emoji": "🍛",
+     "qty": 3,
+     "original": 280,
+     "price": 170
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "address": "Gali 5, Jamia Nagar, New Delhi",
+   "distanceKm": 6.2,
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p4",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1031",
+   "customer": "Pooja Patel",
+   "phone": "98980 31207",
+   "type": "pickup",
+   "status": "completed",
+   "day": -1,
+   "minsAgo": 300,
+   "prepMinutes": 12,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 14,
+    "completed": 22
+   },
+   "items": [
+    {
+     "name": "Black Forest Slice",
+     "emoji": "🎂",
+     "qty": 2,
+     "original": 130,
+     "price": 75
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Cash",
+    "paid": true
+   },
+   "adjustment": {
+    "amount": 30,
+    "note": "Goodwill credit to the customer: one item was missing from the order."
+   }
+  },
+  {
+   "id": "DB-1030",
+   "customer": "Lakshmi Narayanan",
+   "phone": "98400 52163",
+   "type": "delivery",
+   "status": "completed",
+   "day": -1,
+   "minsAgo": 180,
+   "prepMinutes": 18,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 19,
+    "pickedUp": 24,
+    "delivered": 46,
+    "assigned": 20,
+    "arriving": 22,
+    "outForDelivery": 26,
+    "completed": 46
+   },
+   "items": [
+    {
+     "name": "Masala Dosa",
+     "emoji": "🥞",
+     "qty": 2,
+     "original": 120,
+     "price": 70
+    },
+    {
+     "name": "Veg Samosa (2 pcs)",
+     "emoji": "🥟",
+     "qty": 2,
+     "original": 60,
+     "price": 35
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "Card",
+    "paid": true
+   },
+   "address": "R-9, RK Puram Sector 7, New Delhi",
+   "distanceKm": 4.1,
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p1",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1027",
+   "customer": "Tarun Bhatia",
+   "phone": "98111 90876",
+   "type": "pickup",
+   "status": "completed",
+   "day": -3,
+   "minsAgo": 400,
+   "prepMinutes": 15,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 16,
+    "completed": 28
+   },
+   "items": [
+    {
+     "name": "Chocolate Brownie",
+     "emoji": "🍫",
+     "qty": 3,
+     "original": 140,
+     "price": 90
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": false,
+    "refunded": true
+   },
+   "refund": {
+    "afterMins": 400,
+    "reason": "Customer reported a quality problem. Order refunded by Dobara."
+   }
+  },
+  {
+   "id": "DB-1029",
+   "customer": "Nikhil Rao",
+   "phone": "99020 14478",
+   "type": "pickup",
+   "status": "cancelled",
+   "day": -1,
+   "minsAgo": 240,
+   "prepMinutes": 15,
+   "events": {
+    "accepted": 1,
+    "cancelled": 6
+   },
+   "cancel": {
+    "by": "customer",
+    "reason": "Customer changed their mind"
+   },
+   "items": [
+    {
+     "name": "Hakka Noodles",
+     "emoji": "🍜",
+     "qty": 2,
+     "original": 190,
+     "price": 115
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": false,
+    "refunded": true
+   }
+  },
+  {
+   "id": "DB-1028",
+   "customer": "Sunita Rao",
+   "phone": "98730 88120",
+   "type": "delivery",
+   "status": "cancelled",
+   "day": 0,
+   "minsAgo": 75,
+   "prepMinutes": 15,
+   "events": {
+    "cancelled": 3
+   },
+   "cancel": {
+    "by": "restaurant",
+    "reason": "Item unavailable"
+   },
+   "items": [
+    {
+     "name": "Red Velvet Pastry",
+     "emoji": "🍰",
+     "qty": 2,
+     "original": 110,
+     "price": 65
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": false,
+    "refunded": true
+   },
+   "address": "G-2, Green Park Main, New Delhi",
+   "distanceKm": 1.2
+  },
+  {
+   "id": "DB-1025",
+   "customer": "Aditya Bansal",
+   "phone": "91081 77225",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 20,
+   "prepMinutes": 14,
+   "address": "22, Green Park Extension, New Delhi",
+   "distanceKm": 1.1,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 14
+   },
+   "items": [
+    {
+     "name": "Margherita Pizza",
+     "emoji": "🍕",
+     "qty": 1,
+     "original": 320,
+     "price": 190
+    },
+    {
+     "name": "Garlic Bread",
+     "emoji": "🥖",
+     "qty": 1,
+     "original": 140,
+     "price": 80
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "awaiting",
+    "partner": null,
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1026",
+   "customer": "Nandini Rao",
+   "phone": "91081 91954",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 55,
+   "prepMinutes": 15,
+   "address": "E-56, Hauz Khas Enclave, New Delhi",
+   "distanceKm": 1.4,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 40
+   },
+   "items": [
+    {
+     "name": "Veg Club Sandwich",
+     "emoji": "🥪",
+     "qty": 2,
+     "original": 160,
+     "price": 95
+    },
+    {
+     "name": "Veg Puff",
+     "emoji": "🥧",
+     "qty": 2,
+     "original": 50,
+     "price": 30
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "awaiting",
+    "partner": null,
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": {
+     "type": "No delivery partner assigned",
+     "state": "monitoring",
+     "reportedAfterMins": 49,
+     "updatedAfterMins": 53,
+     "expectedMins": 8,
+     "description": "No partner has accepted this order yet.",
+     "update": "Dobara is widening the search area to find a partner."
+    }
+   }
+  },
+  {
+   "id": "DB-1019",
+   "customer": "Rajesh Kumar",
+   "phone": "91080 78851",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 24,
+   "prepMinutes": 12,
+   "address": "G-8, Shahpur Jat, New Delhi",
+   "distanceKm": 1.3,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 12,
+    "assigned": 13
+   },
+   "items": [
+    {
+     "name": "Veg Puff",
+     "emoji": "🥧",
+     "qty": 3,
+     "original": 50,
+     "price": 30
+    },
+    {
+     "name": "Butter Croissant",
+     "emoji": "🥐",
+     "qty": 2,
+     "original": 120,
+     "price": 69
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "assigned",
+    "partner": "p9",
+    "partnerEtaMins": 12,
+    "deliveryEtaMins": null,
+    "partnerKm": 3.1,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1023",
+   "customer": "Gaurav Saxena",
+   "phone": "91081 47767",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 50,
+   "prepMinutes": 18,
+   "address": "Tower 4, Vasant Kunj, New Delhi",
+   "distanceKm": 5.2,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 28,
+    "assigned": 29,
+    "arriving": 33
+   },
+   "items": [
+    {
+     "name": "Chicken Biryani",
+     "emoji": "🍛",
+     "qty": 1,
+     "original": 280,
+     "price": 170
+    },
+    {
+     "name": "Paneer Tikka Roll",
+     "emoji": "🌯",
+     "qty": 1,
+     "original": 180,
+     "price": 110
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "arriving",
+    "partner": "p7",
+    "partnerEtaMins": -8,
+    "deliveryEtaMins": null,
+    "partnerKm": 1.9,
+    "issue": {
+     "type": "Partner delayed",
+     "state": "handling",
+     "reportedAfterMins": 45,
+     "updatedAfterMins": 48,
+     "expectedMins": 10,
+     "description": "The delivery partner is running late to reach your restaurant.",
+     "update": "Partner is stuck in traffic. Dobara is monitoring and has a backup partner on standby."
+    }
+   }
+  },
+  {
+   "id": "DB-1024",
+   "customer": "Shreya Kulkarni",
+   "phone": "91081 62496",
+   "type": "delivery",
+   "status": "ready",
+   "day": 0,
+   "minsAgo": 38,
+   "prepMinutes": 15,
+   "address": "D-12, Safdarjung Enclave, New Delhi",
+   "distanceKm": 2,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 25,
+    "assigned": 26,
+    "arriving": 30
+   },
+   "items": [
+    {
+     "name": "Chocolate Brownie",
+     "emoji": "🍫",
+     "qty": 2,
+     "original": 140,
+     "price": 90
+    },
+    {
+     "name": "Blueberry Muffin",
+     "emoji": "🧁",
+     "qty": 1,
+     "original": 100,
+     "price": 60
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "handover",
+    "partner": "p6",
+    "partnerEtaMins": -1,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1022",
+   "customer": "Rhea Dsouza",
+   "phone": "91080 33038",
+   "type": "delivery",
+   "status": "pickedup",
+   "day": 0,
+   "minsAgo": 75,
+   "prepMinutes": 12,
+   "address": "F-3, Panchsheel Park, New Delhi",
+   "distanceKm": 2.9,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 30,
+    "assigned": 31,
+    "arriving": 35,
+    "pickedUp": 40,
+    "outForDelivery": 42
+   },
+   "items": [
+    {
+     "name": "Black Forest Slice",
+     "emoji": "🎂",
+     "qty": 2,
+     "original": 130,
+     "price": 75
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "outfor",
+    "partner": "p4",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": -4,
+    "partnerKm": 0,
+    "issue": {
+     "type": "Customer delivery delayed",
+     "state": "handling",
+     "reportedAfterMins": 68,
+     "updatedAfterMins": 72,
+     "expectedMins": 10,
+     "description": "The delivery to the customer is taking longer than expected.",
+     "update": "Heavy traffic on the route. The Dobara team has informed the customer."
+    }
+   }
+  },
+  {
+   "id": "DB-1020",
+   "customer": "Meenal Joshi",
+   "phone": "91080 93580",
+   "type": "delivery",
+   "status": "completed",
+   "day": 0,
+   "minsAgo": 130,
+   "prepMinutes": 10,
+   "address": "17, Hauz Khas Village Lane, New Delhi",
+   "distanceKm": 0.9,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 14,
+    "assigned": 15,
+    "arriving": 17,
+    "pickedUp": 20,
+    "outForDelivery": 21,
+    "delivered": 33,
+    "completed": 33
+   },
+   "items": [
+    {
+     "name": "Masala Dosa",
+     "emoji": "🥞",
+     "qty": 1,
+     "original": 120,
+     "price": 70
+    },
+    {
+     "name": "Idli Sambar Box",
+     "emoji": "🍚",
+     "qty": 1,
+     "original": 100,
+     "price": 60
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p8",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": null
+   }
+  },
+  {
+   "id": "DB-1021",
+   "customer": "Kabir Anand",
+   "phone": "91080 18309",
+   "type": "delivery",
+   "status": "completed",
+   "day": -1,
+   "minsAgo": 260,
+   "prepMinutes": 16,
+   "address": "S-45, Greater Kailash I, New Delhi",
+   "distanceKm": 3,
+   "events": {
+    "accepted": 1,
+    "preparing": 3,
+    "ready": 19,
+    "assigned": 20,
+    "arriving": 24,
+    "pickedUp": 27,
+    "outForDelivery": 29,
+    "delivered": 58,
+    "completed": 58
+   },
+   "items": [
+    {
+     "name": "Hakka Noodles",
+     "emoji": "🍜",
+     "qty": 2,
+     "original": 190,
+     "price": 115
+    }
+   ],
+   "instructions": "",
+   "payment": {
+    "method": "UPI",
+    "paid": true
+   },
+   "delivery": {
+    "stage": "delivered",
+    "partner": "p6",
+    "partnerEtaMins": null,
+    "deliveryEtaMins": null,
+    "partnerKm": 0,
+    "issue": {
+     "type": "Delivery issue being investigated",
+     "state": "resolved",
+     "reportedAfterMins": 40,
+     "updatedAfterMins": 56,
+     "expectedMins": null,
+     "description": "The customer could not be reached at the first attempt.",
+     "update": "Resolved. The Dobara team contacted the customer and the order was delivered."
+    }
+   }
+  }
+ ],
+ "foodInfo": {
+  "Chocolate Brownie": {
+   "category": "Desserts",
+   "grams": 120
+  },
+  "Butter Croissant": {
+   "category": "Bakery",
+   "grams": 90
+  },
+  "Veg Club Sandwich": {
+   "category": "Fast Food",
+   "grams": 250
+  },
+  "Chicken Biryani": {
+   "category": "Meals",
+   "grams": 450
+  },
+  "Masala Dosa": {
+   "category": "South Indian",
+   "grams": 280
+  },
+  "Idli Sambar Box": {
+   "category": "South Indian",
+   "grams": 350
+  },
+  "Margherita Pizza": {
+   "category": "Fast Food",
+   "grams": 400
+  },
+  "Garlic Bread": {
+   "category": "Bakery",
+   "grams": 150
+  },
+  "Red Velvet Pastry": {
+   "category": "Desserts",
+   "grams": 110
+  },
+  "Blueberry Muffin": {
+   "category": "Bakery",
+   "grams": 100
+  },
+  "Paneer Tikka Roll": {
+   "category": "Fast Food",
+   "grams": 220
+  },
+  "Veg Samosa (2 pcs)": {
+   "category": "Snacks",
+   "grams": 140
+  },
+  "Black Forest Slice": {
+   "category": "Desserts",
+   "grams": 130
+  },
+  "Hakka Noodles": {
+   "category": "Meals",
+   "grams": 350
+  },
+  "Veg Puff": {
+   "category": "Snacks",
+   "grams": 80
+  }
+ },
+ "impact": {
+  "mealGrams": 400,
+  "note": "Mock sample weights for the prototype. Not measured or verified."
+ },
+ "profile": {
+  "id": "BH-20481",
+  "name": "The Bake House",
+  "type": "Bakery",
+  "description": "Neighbourhood bakery and cafe in Hauz Khas, known for fresh breads, brownies and croissants.",
+  "cuisines": [
+   "Bakery",
+   "Desserts",
+   "Cafe"
+  ],
+  "contactPerson": "Meera Kulkarni",
+  "phone": "+91 98765 00000",
+  "email": "hello@thebakehouse.example",
+  "secondary": {
+   "name": "Rohit Sethi",
+   "phone": "+91 98765 00001",
+   "email": ""
+  },
+  "address": {
+   "street": "Shop 12, Main Village Road",
+   "area": "Hauz Khas Village",
+   "city": "New Delhi",
+   "state": "Delhi",
+   "pin": "110016",
+   "landmark": "Near the metro station, gate 2",
+   "pickupInstructions": "Customers collect from the main counter. Please mention your Dobara order ID."
+  },
+  "hours": {
+   "mon": {
+    "open": true,
+    "from": "09:00",
+    "to": "21:00"
+   },
+   "tue": {
+    "open": true,
+    "from": "09:00",
+    "to": "21:00"
+   },
+   "wed": {
+    "open": true,
+    "from": "09:00",
+    "to": "21:00"
+   },
+   "thu": {
+    "open": true,
+    "from": "09:00",
+    "to": "21:00"
+   },
+   "fri": {
+    "open": true,
+    "from": "09:00",
+    "to": "22:00"
+   },
+   "sat": {
+    "open": true,
+    "from": "09:00",
+    "to": "22:00"
+   },
+   "sun": {
+    "open": true,
+    "from": "10:00",
+    "to": "20:00"
+   }
+  },
+  "pickup": {
+   "partnerInstructions": "",
+   "collectFrom": "Main counter",
+   "handoverLocation": "Counter near the entrance"
+  },
+  "notifications": {
+   "newOrders": true,
+   "orderUpdates": true,
+   "deliveryArrival": true,
+   "deliveryIssues": true,
+   "payouts": true,
+   "tickets": true
+  },
+  "account": {
+   "loginEmail": "owner@thebakehouse.example",
+   "status": "Active",
+   "memberSince": "2024-03-12",
+   "passwordChangedAt": null,
+   "businessVerification": "Not submitted (demo)"
+  },
+  "verified": {
+   "phone": true,
+   "email": true
+  },
+  "logo": null
+ },
+ "contact": {
+  "note": "Placeholder details for this prototype. Replace with the official Dobara contact details later.",
+  "email": "support@example.com",
+  "phone": "+91 00000 00000",
+  "hours": "Placeholder: Mon to Sat, 9 AM to 8 PM"
+ },
+ "tickets": [
+  {
+   "id": "DB-SUP-1042",
+   "title": "Delivery partner delayed",
+   "category": "Delivery Issue",
+   "issueType": "Partner delayed",
+   "orderId": "DB-1023",
+   "priority": "Urgent",
+   "status": "In Review",
+   "createdMinsAgo": 38,
+   "updatedMinsAgo": 12,
+   "attachments": [],
+   "description": "The delivery partner for DB-1023 has not reached the restaurant yet and the food is getting cold.",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 38,
+     "text": "The delivery partner for DB-1023 has not reached the restaurant yet and the food is getting cold."
+    },
+    {
+     "from": "support",
+     "minsAgo": 30,
+     "text": "Thanks for letting us know. We can see the delay on DB-1023 and our delivery team is already in touch with the partner. You don't need to do anything right now."
+    },
+    {
+     "from": "support",
+     "minsAgo": 12,
+     "text": "A backup partner is on standby in case the delay continues. We'll post any update here."
+    }
+   ]
+  },
+  {
+   "id": "DB-SUP-1041",
+   "title": "Payout clarification",
+   "category": "Earnings / Payout Issue",
+   "issueType": null,
+   "orderId": null,
+   "priority": "Normal",
+   "status": "Waiting for Restaurant",
+   "createdMinsAgo": 2880,
+   "updatedMinsAgo": 300,
+   "attachments": [],
+   "description": "One of my payouts shows as Processing. Can you confirm which account it will be paid into?",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 2880,
+     "text": "One of my payouts shows as Processing. Can you confirm which account it will be paid into?"
+    },
+    {
+     "from": "support",
+     "minsAgo": 300,
+     "text": "Happy to check. Could you tell us the last 4 digits of the bank account you expect the payout in? You can find them under Earnings, in Payment details."
+    }
+   ]
+  },
+  {
+   "id": "DB-SUP-1040",
+   "title": "Listing visibility issue",
+   "category": "Listing Issue",
+   "issueType": null,
+   "orderId": null,
+   "priority": "Normal",
+   "status": "Resolved",
+   "createdMinsAgo": 5760,
+   "updatedMinsAgo": 4400,
+   "attachments": [],
+   "description": "My Belgian Chocolate Brownie Box listing is not showing as Active.",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 5760,
+     "text": "My Belgian Chocolate Brownie Box listing is not showing as Active."
+    },
+    {
+     "from": "support",
+     "minsAgo": 4600,
+     "text": "Thanks. The listing was paused. Open it in Listings and press Resume to make it live again."
+    },
+    {
+     "from": "restaurant",
+     "minsAgo": 4500,
+     "text": "That worked, thank you."
+    },
+    {
+     "from": "support",
+     "minsAgo": 4400,
+     "text": "Great. We're marking this ticket as resolved. You can reopen it if it happens again."
+    }
+   ]
+  },
+  {
+   "id": "DB-SUP-1039",
+   "title": "Order cancellation query",
+   "category": "Order Issue",
+   "issueType": null,
+   "orderId": "DB-1028",
+   "priority": "Normal",
+   "status": "Closed",
+   "createdMinsAgo": 8640,
+   "updatedMinsAgo": 7200,
+   "attachments": [],
+   "description": "Order DB-1028 shows as Cancelled. Was the customer refunded?",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 8640,
+     "text": "Order DB-1028 shows as Cancelled. Was the customer refunded?"
+    },
+    {
+     "from": "support",
+     "minsAgo": 8000,
+     "text": "Yes. When a restaurant declines an order the customer's payment is refunded automatically, and the order does not count towards your earnings."
+    },
+    {
+     "from": "support",
+     "minsAgo": 7200,
+     "text": "Closing this ticket as the question has been answered. Reply if you need anything else."
+    }
+   ]
+  },
+  {
+   "id": "DB-SUP-1038",
+   "title": "Account update request",
+   "category": "Account / Profile Issue",
+   "issueType": null,
+   "orderId": null,
+   "priority": "Normal",
+   "status": "Open",
+   "createdMinsAgo": 180,
+   "updatedMinsAgo": 180,
+   "attachments": [
+    {
+     "name": "new-logo.png",
+     "size": 84213
+    }
+   ],
+   "description": "Please update our restaurant logo. The new logo file is attached.",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 180,
+     "text": "Please update our restaurant logo. The new logo file is attached."
+    }
+   ]
+  },
+  {
+   "id": "DB-SUP-1037",
+   "title": "Page loads slowly on mobile",
+   "category": "Technical Issue",
+   "issueType": null,
+   "orderId": null,
+   "priority": "Normal",
+   "status": "Resolved",
+   "createdMinsAgo": 12960,
+   "updatedMinsAgo": 11000,
+   "attachments": [],
+   "description": "The Orders page takes a long time to open on my phone.",
+   "messages": [
+    {
+     "from": "restaurant",
+     "minsAgo": 12960,
+     "text": "The Orders page takes a long time to open on my phone."
+    },
+    {
+     "from": "support",
+     "minsAgo": 11500,
+     "text": "Thanks for the report. Please try refreshing the page. We've also made a change to speed it up."
+    },
+    {
+     "from": "support",
+     "minsAgo": 11000,
+     "text": "Marking as resolved. Let us know if it is still slow."
+    }
+   ]
+  }
+ ]
+}
