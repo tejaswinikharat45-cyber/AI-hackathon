@@ -7,9 +7,9 @@
     { "route": "dashboard", "label": "Dashboard", "icon": "i-dashboard" },
     { "route": "listings", "label": "Listings", "icon": "i-listings" },
     { "route": "orders", "label": "Orders", "icon": "i-orders" },
+    { "route": "bulk", "label": "Bulk Orders", "icon": "i-ngo" },
     { "route": "deliveries", "label": "Deliveries", "icon": "i-truck" },
-    { "route": "earnings", "label": "Earnings", "icon": "i-rupee" },
-    { "route": "impact", "label": "Impact", "icon": "i-impact" },
+    { "route": "earnings", "label": "Earnings & Impact", "icon": "i-rupee", "also": ["impact"] },
     { "route": "support", "label": "Support", "icon": "i-support" },
     { "route": "profile", "label": "Profile", "icon": "i-profile" }
   ],

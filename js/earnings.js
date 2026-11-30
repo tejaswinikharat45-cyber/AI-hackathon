@@ -410,6 +410,7 @@
     }
     return `
       <div class="ec-page" id="ec-page">
+        ${moneyTabs("earnings")}
         <header class="ec-head">
           <div>
             <h1>Earnings</h1>

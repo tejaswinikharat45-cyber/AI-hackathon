@@ -112,6 +112,16 @@ function metricCard(m) {
     </a>`;
 }
 
+// Alerts from NGO bulk orders (new requests, food waiting for pickup). Empty if the section is not loaded.
+function ngoAlerts() {
+  if (typeof BulkStore === "undefined") return [];
+  const c = BulkStore.counts();
+  const list = [];
+  if (c.requested) list.push({ icon: "i-ngo", text: `${c.requested} NGO bulk ${c.requested === 1 ? "request is" : "requests are"} waiting for your answer`, action: "Review", route: "bulk" });
+  if (c.ready) list.push({ icon: "i-ngo", text: `${c.ready} NGO bulk ${c.ready === 1 ? "order is" : "orders are"} ready for pickup`, action: "View", route: "bulk" });
+  return list;
+}
+
 function alertRow(a) {
   return `
     <li class="alert-row">
@@ -238,7 +248,7 @@ function dashboardView() {
     <div class="row-two">
       <section class="card attention" aria-labelledby="attention-title">
         <h2 id="attention-title">${icon("i-alert", "alert-big")} Needs your attention</h2>
-        <ul class="alert-list">${ALERTS.map(alertRow).join("")}</ul>
+        <ul class="alert-list">${ngoAlerts().concat(ALERTS).map(alertRow).join("")}</ul>
       </section>
       ${foodSavedCard()}
     </div>
@@ -285,7 +295,16 @@ function currentPath() {
 
 function currentRoute() {
   const name = currentPath().split("/")[0];
-  return NAV_ITEMS.find((item) => item.route === name) || NAV_ITEMS[0];
+  // A menu item can also own other pages (Earnings & Impact owns #/impact)
+  return NAV_ITEMS.find((item) => item.route === name)
+    || NAV_ITEMS.find((item) => (item.also || []).includes(name))
+    || NAV_ITEMS[0];
+}
+
+// The switch shown at the top of Earnings and Impact (they share one menu item)
+function moneyTabs(active) {
+  const tab = (route, label, ic) => `<a class="money-tab ${active === route ? "on" : ""}" href="#/${route}" ${active === route ? 'aria-current="page"' : ""}>${icon(ic)} ${label}</a>`;
+  return `<nav class="money-tabs" aria-label="Earnings and Impact">${tab("earnings", "Earnings", "i-rupee")}${tab("impact", "Impact", "i-impact")}</nav>`;
 }
 
 function renderNav(activeRoute) {
@@ -300,7 +319,7 @@ function renderPage() {
   const item = currentRoute();
   renderNav(item.route);
   const subPath = currentPath().split("/").slice(1).join("/");
-  const render = PAGE_RENDERERS[item.route];
+  const render = PAGE_RENDERERS[currentPath().split("/")[0]] || PAGE_RENDERERS[item.route];
   viewEl.innerHTML = render ? render(subPath) : placeholderView(item);
   document.title = `${item.label} – Dobara Partner Portal`;
   closeDrawer();

@@ -27,7 +27,7 @@
   },
   "listings": [
     {
-      "id": "l1", "name": "Belgian Chocolate Brownie Box", "category": "Desserts", "emoji": "🍫",
+      "id": "l1", "name": "Belgian Chocolate Brownie Box", "category": "Desserts", "photo": "assets/food/brownies.jpg", "emoji": "🍫",
       "description": "Fudgy brownies baked this morning, six pieces per box.",
       "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs", "Nuts"], "allergenOther": "",
       "originalPrice": 180, "price": 90, "quantity": 8, "reserved": 4, "unit": "box",
@@ -37,7 +37,7 @@
       "status": "active", "createdHoursAgo": 3
     },
     {
-      "id": "l2", "name": "Butter Croissant Pack", "category": "Bakery", "emoji": "🥐",
+      "id": "l2", "name": "Butter Croissant Pack", "category": "Bakery", "photo": "assets/food/croissant.jpg", "emoji": "🥐",
       "description": "Four flaky butter croissants.",
       "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten"], "allergenOther": "",
       "originalPrice": 240, "price": 120, "quantity": 6, "reserved": 5, "unit": "pack",
@@ -47,7 +47,7 @@
       "status": "active", "createdHoursAgo": 5
     },
     {
-      "id": "l3", "name": "Grilled Veg Sandwich Box", "category": "Fast Food", "emoji": "🥪",
+      "id": "l3", "name": "Grilled Veg Sandwich Box", "category": "Fast Food", "photo": "assets/food/sandwich.jpg", "emoji": "🥪",
       "description": "Two grilled sandwiches with mint chutney.",
       "tags": ["vegetarian"], "allergens": ["Gluten", "Milk"], "allergenOther": "",
       "originalPrice": 160, "price": 80, "quantity": 10, "reserved": 2, "unit": "box",
@@ -57,7 +57,7 @@
       "status": "active", "createdHoursAgo": 2
     },
     {
-      "id": "l4", "name": "Margherita Pizza Slices", "category": "Fast Food", "emoji": "🍕",
+      "id": "l4", "name": "Margherita Pizza Slices", "category": "Fast Food", "photo": "assets/food/pizza.jpg", "emoji": "🍕",
       "description": "Wood-fired margherita, sold by the slice.",
       "tags": ["vegetarian"], "allergens": ["Gluten", "Milk"], "allergenOther": "",
       "originalPrice": 120, "price": 60, "quantity": 12, "reserved": 6, "unit": "portion",
@@ -67,7 +67,7 @@
       "status": "active", "createdHoursAgo": 1
     },
     {
-      "id": "l5", "name": "Chicken Puff Pack", "category": "Snacks", "emoji": "🥟",
+      "id": "l5", "name": "Chicken Puff Pack", "category": "Snacks", "photo": "assets/food/chicken-puff.jpg", "emoji": "🥟",
       "description": "Three spicy chicken puffs.",
       "tags": ["nonveg", "egg"], "allergens": ["Gluten"], "allergenOther": "",
       "originalPrice": 150, "price": 75, "quantity": 5, "reserved": 1, "unit": "pack",
@@ -77,7 +77,7 @@
       "status": "paused", "createdHoursAgo": 8
     },
     {
-      "id": "l6", "name": "Blueberry Muffin Box", "category": "Bakery", "emoji": "🧁",
+      "id": "l6", "name": "Blueberry Muffin Box", "category": "Bakery", "photo": "assets/food/muffin.jpg", "emoji": "🧁",
       "description": "Four soft blueberry muffins.",
       "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs"], "allergenOther": "",
       "originalPrice": 200, "price": 100, "quantity": 0, "reserved": 8, "unit": "box",
@@ -87,7 +87,7 @@
       "status": "soldout", "createdHoursAgo": 10
     },
     {
-      "id": "l7", "name": "Tiramisu Cup", "category": "Desserts", "emoji": "🍮",
+      "id": "l7", "name": "Tiramisu Cup", "category": "Desserts", "photo": "assets/food/tiramisu.jpg", "emoji": "🍮",
       "description": "Classic coffee tiramisu in a cup.",
       "tags": ["vegetarian", "egg"], "allergens": ["Milk", "Gluten", "Eggs"], "allergenOther": "",
       "originalPrice": 220, "price": 110, "quantity": 6, "reserved": 0, "unit": "item",
@@ -97,7 +97,7 @@
       "status": "draft", "createdHoursAgo": 20
     },
     {
-      "id": "l8", "name": "Masala Chai Flask", "category": "Beverages", "emoji": "☕",
+      "id": "l8", "name": "Masala Chai Flask", "category": "Beverages", "photo": "assets/food/chai.jpg", "emoji": "☕",
       "description": "",
       "tags": [], "allergens": [], "allergenOther": "",
       "originalPrice": null, "price": null, "quantity": null, "reserved": 0, "unit": "other",
@@ -105,6 +105,16 @@
       "readyMode": "now", "readyAt": "", "instructions": "",
       "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
       "status": "draft", "createdHoursAgo": 30
+    },
+    {
+      "id": "l9", "name": "Paneer Kathi Roll Pack", "category": "Fast Food", "photo": "assets/food/kathi-roll.jpg", "emoji": "🌯",
+      "description": "Three paneer tikka kathi rolls with onions and chutney.",
+      "tags": ["vegetarian"], "allergens": ["Milk", "Gluten"], "allergenOther": "",
+      "originalPrice": 240, "price": 120, "quantity": 6, "reserved": 2, "unit": "pack",
+      "pickupOffsetDays": 0, "pickupStart": "19:00", "pickupEnd": "20:30",
+      "readyMode": "now", "readyAt": "", "instructions": "",
+      "preparedTime": "", "bestBefore": "", "storage": "", "allergenNotes": "",
+      "status": "active", "createdHoursAgo": 2
     }
   ]
 }

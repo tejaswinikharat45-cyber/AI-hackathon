@@ -95,6 +95,13 @@ input[type="radio"]:checked { background-image: radial-gradient(circle, var(--fo
 .ico { width: 22px; height: 22px; flex: none; display: inline-block; vertical-align: middle; }
 .ico.flip { transform: scaleX(-1); }
 
+/* Earnings / Impact switch (one menu item, two pages) */
+.money-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 8px 0 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.money-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 20px; border-radius: 999px; font-weight: 800; }
+.money-tab .ico { width: 18px; height: 18px; }
+.money-tab:hover { background: var(--cream); }
+.money-tab.on { background: var(--orange); color: var(--forest); }
+
 /* ---------- 2. Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

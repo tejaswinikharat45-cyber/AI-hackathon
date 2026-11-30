@@ -8,6 +8,7 @@
 // ============================================================
 (function () {
   const STORE_KEY = "dobara-listings-v1";
+  const SEEDED_KEY = "dobara-listings-seeded-v1";
 
   let options = null;      // categories, units, tags, allergens (from JSON)
   let items = [];          // all listings
@@ -48,6 +49,24 @@
     let saved = null;
     try { saved = JSON.parse(readSetting(STORE_KEY)); } catch (e) { /* ignore */ }
     items = Array.isArray(saved) ? saved : json.listings.map(fromSeed);
+    // Sample listings added after the first visit are added once to saved data
+    if (Array.isArray(saved)) {
+      let known = [];
+      try { known = JSON.parse(readSetting(SEEDED_KEY)) || []; } catch (e) { /* ignore */ }
+      if (!known.length) known = ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"];
+      json.listings.forEach((s) => {
+        if (!known.includes(s.id) && !items.some((l) => l.id === s.id)) items.push(fromSeed(s));
+      });
+    }
+    // Sample listings that were removed on purpose (so older saved data drops them too)
+    items = items.filter((l) => !["l10"].includes(l.id));
+    saveSetting(SEEDED_KEY, JSON.stringify(json.listings.map((s) => s.id)));
+    if (Array.isArray(saved)) persist();
+    // Saved copies from before the photos existed get their photo from the sample data
+    items.forEach((l) => {
+      const seed = json.listings.find((s) => s.id === l.id);
+      if (seed && seed.photo && !l.photo) l.photo = seed.photo;
+    });
     nextId = items.reduce((max, l) => Math.max(max, Number(String(l.id).replace(/\D/g, "")) || 0), 100) + 1;
   }
 
@@ -101,8 +120,9 @@
 
   function foodMedia(d, badge = "") {
     const cat = category(d.category);
-    const inner = d.image
-      ? `<img src="${d.image}" alt="${esc(d.name)}">`
+    const src = d.image || d.photo;
+    const inner = src
+      ? `<img src="${esc(src)}" alt="${esc(d.name)}" loading="lazy">`
       : `<span class="ls-emoji" aria-hidden="true">${d.emoji || cat.emoji}</span>`;
     return `<div class="ls-media">${inner}${badge}</div>`;   // the tile colour comes from the theme, not from data
   }
@@ -799,6 +819,19 @@
   });
 
   // ---------- register with the router ----------
+
+  // Used by the NGO bulk orders section: see how much is left, and take stock when food is handed over
+  window.ListingsStock = {
+    available: (id) => { const l = findItem(id); return l ? Number(l.quantity) || 0 : 0; },
+    take(id, qty) {
+      const l = findItem(id);
+      if (!l) return;
+      l.quantity = Math.max(0, (Number(l.quantity) || 0) - qty);
+      l.reserved = (Number(l.reserved) || 0) + qty;
+      if (l.quantity === 0 && l.status === "active") l.status = "soldout";
+      persist();
+    }
+  };
 
   PAGE_RENDERERS.listings = (path) => (path.startsWith("new") || path.startsWith("edit") ? formPage(path) : listPage());
   EXTRA_LOADERS.push(loadListingsData);

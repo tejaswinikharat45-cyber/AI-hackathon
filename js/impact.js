@@ -512,6 +512,22 @@
       <div id="im-chart-wrap">${chartHtml()}</div>`;
   }
 
+  // Food shared with NGOs through bulk orders. Counted separately, so it is never added to the numbers above.
+  function ngoImpactHtml() {
+    if (typeof BulkStore === "undefined") return "";
+    const n = BulkStore.impact();
+    return `<section class="card im-card bk-impact" aria-labelledby="im-ngo-title">
+      <div class="im-card-head"><h2 id="im-ngo-title">Shared with NGOs</h2><a class="btn btn-soft" href="#/bulk">Bulk orders ${icon("i-arrow")}</a></div>
+      <p class="im-sub">Food given to registered NGOs through bulk orders. Counted separately from the surplus orders above.</p>
+      ${n.orders ? `<div class="bk-impact-grid">
+        <div><strong>${fmtMeals(n.meals)}</strong><span>meals shared</span></div>
+        <div><strong>${n.kg} kg</strong><span>food shared</span></div>
+        <div><strong>${n.ngos}</strong><span>${n.ngos === 1 ? "NGO" : "NGOs"} helped</span></div>
+        <div><strong>${n.served.toLocaleString("en-IN")}</strong><span>people fed (reported by NGOs)</span></div></div>`
+        : `<p class="im-sub">No completed bulk orders yet. When an NGO collects food and confirms it, it shows up here.</p>`}
+    </section>`;
+  }
+
   function impactPage(path) {
     document.body.classList.remove("im-lock");
     view.openId = null;
@@ -519,6 +535,7 @@
     const catOptions = [`<option value="all">All categories</option>`].concat(CATEGORIES.map((c) => `<option value="${c}" ${view.cat === c ? "selected" : ""}>${c}</option>`)).join("");
     return `
       <div class="im-page" id="im-page">
+        ${moneyTabs("impact")}
         <header class="im-head">
           <div>
             <h1>Your Impact</h1>
@@ -530,6 +547,8 @@
         <div id="im-banner">${bannerHtml()}</div>
         ${rangeControls()}
         <section class="metrics im-stats" id="im-summary" aria-label="Impact for the selected period">${summaryHtml()}</section>
+
+        ${ngoImpactHtml()}
 
         <div class="im-two">
           <section class="card im-card"><h2>Impact over time</h2><div id="im-grow-wrap">${growHtml()}</div></section>

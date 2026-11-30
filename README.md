@@ -44,3 +44,26 @@ Sign-in and OTP, document uploads, application review, orders, earnings, payouts
 ## Needs real data or a backend
 
 Official contact details and emergency information, payout rules and earnings formula, the Dobara logo file for the delivery app (a text wordmark is used for now), and real authentication, storage and support systems.
+
+## Customer app (`dobara/`)
+
+The customer-facing app: browse restaurants, order for pickup or delivery, track a delivery on a map (mock), and donate meals to NGOs. Built with Next.js 16, React 19 and Tailwind 4; layouts adapt to phone, tablet and desktop.
+
+```
+cd dobara
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Like the other apps it uses **mock data in the browser** (`dobara/lib/store.tsx`). Payments, the delivery map and the NGO orders are demos.
+
+## The three apps and Supabase
+
+| App | Where | Role |
+|---|---|---|
+| Customer app | `dobara/` | `customer` |
+| Restaurant partner portal | `index.html`, `js/`, `css/`, `data/` | `vendor` |
+| NGO page | `ngo.html` | `ngo` |
+| Delivery partner app | `deliver/` | `rider` |
+
+To connect all of them to one shared Supabase project, see [`docs/SUPABASE.md`](docs/SUPABASE.md) and the starting schema in [`supabase/schema.sql`](supabase/schema.sql) (not yet run against a live project).
