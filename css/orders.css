@@ -1,0 +1,279 @@
+/* ============================================================
+   DOBARA PARTNER PORTAL - orders.css
+   Only the Orders section. Colours and base styles come from
+   styles.css (same orange / cream theme).
+   1. Page header and filters   2. Summary cards and tabs
+   3. Order cards               4. Detail drawer
+   5. Dialogs                   6. Responsive
+   ============================================================ */
+
+.od-hide { display: none !important; }
+
+/* ---------- 1. Page header and filters ---------- */
+.od-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 20px; }
+.od-head h1 { font-size: 34px; font-weight: 800; letter-spacing: -.7px; line-height: 1.1; }
+.od-head p { color: var(--muted); font-weight: 600; margin-top: 6px; }
+.od-refresh .ico { width: 18px; height: 18px; }
+
+.od-toolbar { display: grid; grid-template-columns: 1fr 180px 190px; gap: 10px; margin-bottom: 14px; }
+.od-search { position: relative; display: block; }
+.od-search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.od-search input, .od-select, .od-input {
+  width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--cream);
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--text); padding: 0 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.od-search input { padding-left: 44px; }
+.od-input { padding: 12px 14px; resize: vertical; margin-top: 10px; }
+.od-search input:focus, .od-select:focus, .od-input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .15); }
+.od-custom { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.od-custom label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); flex: 1 1 200px; }
+
+/* ---------- 2. Summary cards and tabs ---------- */
+.od-stats { margin-bottom: 16px; }
+.od-stat { width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: center; }
+.od-stat.on { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 104, 6, .2), var(--shadow); background: var(--cream); }
+
+.od-attn {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 14px; padding: 12px 14px;
+  border-radius: 16px; background: var(--tint-2); border: 1px solid var(--peach);
+}
+.od-attn-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; margin-right: 4px; }
+.od-attn-title .ico { width: 20px; height: 20px; color: var(--orange); }
+.od-chip {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(245, 104, 6, .25);
+  background: rgba(253, 246, 235, .85); color: var(--forest); font-weight: 800; font-size: 13.5px;
+}
+.od-chip:hover { background: var(--cream); }
+
+.od-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
+.od-tabs::-webkit-scrollbar { display: none; }
+.od-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; flex: none;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 800; font-size: 14.5px; color: var(--forest);
+  transition: background .15s, border-color .15s;
+}
+.od-tab:hover { border-color: var(--orange-light); }
+.od-tab.on { background: var(--tint-2); border-color: var(--orange); color: var(--forest); }
+.od-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--card-tint); color: var(--forest); font-size: 12.5px; text-align: center; }
+.od-tab.on .od-count { background: var(--orange-dark); color: var(--forest); }
+.od-tab.pulse:not(.on) .od-count { background: var(--orange-dark); color: var(--forest); animation: od-pulse 2.2s ease-in-out infinite; }
+@keyframes od-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+/* ---------- 3. Order cards ---------- */
+.od-list { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
+.od-card {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas: "main items side actions"; align-items: center; gap: 10px 20px;
+  padding: 16px 20px; cursor: pointer; transition: box-shadow .2s, border-color .2s;
+}
+.od-card:hover { box-shadow: 0 10px 26px rgba(22, 58, 35, .13); }
+.od-card:focus-visible { outline: 3px solid var(--orange-accent); }
+.od-card.st-new { background: var(--tint); border-color: var(--peach); }
+.od-card.urgent { box-shadow: inset 4px 0 0 var(--orange), var(--shadow); }
+.od-card.selected { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange), var(--shadow); }
+.od-card.st-cancelled .od-total { text-decoration: line-through; color: var(--muted); }
+
+.od-main { grid-area: main; min-width: 0; }
+.od-idrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.od-id { font-size: 17px; }
+.od-cust { font-weight: 700; margin-top: 6px; }
+.od-cust span { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+.od-time { color: var(--muted); font-weight: 600; font-size: 13.5px; margin-top: 2px; }
+
+.od-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.b-new { background: var(--brand-bg); color: var(--forest); box-shadow: inset 0 0 0 1px var(--orange-light); }
+.b-accepted { background: var(--neutral-bg); color: var(--neutral); }
+.b-preparing { background: var(--info-bg); color: var(--info); }
+.b-ready { background: var(--warn-bg); color: var(--warn); }
+.b-pickedup { background: var(--info-bg); color: var(--info); }
+.b-completed { background: var(--success-bg); color: var(--success); }
+.b-cancelled { background: var(--error-bg); color: var(--error); }
+.od-type { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); white-space: nowrap; }
+.od-type .ico { width: 14px; height: 14px; color: var(--orange); }
+
+.od-items { grid-area: items; display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 14.5px; min-width: 0; }
+.od-items li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.od-items .more { color: var(--muted); font-size: 13px; }
+
+.od-side { grid-area: side; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.od-total { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.od-note { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.od-note.info { color: var(--muted); }
+.od-note.warn { color: var(--forest); background: var(--tint-2); padding: 4px 10px; border-radius: 10px; }
+.od-note.big { font-size: 14.5px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
+.od-note.big.info { background: var(--card-tint); }
+
+.od-actions { grid-area: actions; display: flex; flex-direction: column; gap: 8px; min-width: 176px; }
+.od-actions:empty { display: none; }
+.od-actions .btn, .od-dfoot .btn { min-height: 46px; padding: 0 16px; font-size: 14.5px; }
+
+.btn.od-danger { background: var(--cream); color: var(--forest); border: 1.5px solid var(--peach-brand); box-shadow: none; }
+.btn.od-danger:hover { background: var(--light-orange); }
+
+.od-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 48px 20px; }
+.od-empty p { color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.od-foot { text-align: center; margin-top: 18px; }
+
+/* ---------- 4. Detail drawer ---------- */
+.od-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(480px, 100vw);
+  display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px rgba(22, 58, 35, .18); transform: translateX(105%); visibility: hidden;
+  transition: transform .25s ease, visibility 0s .25s;
+}
+.od-drawer.open { transform: none; visibility: visible; transition: transform .25s ease; }
+.od-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(22, 58, 35, .45); }
+.od-scrim[hidden] { display: none; }
+body.od-lock { overflow: hidden; }
+
+.od-dhead { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.od-dhead > div { flex: 1; min-width: 0; }
+.od-dhead h2 { font-size: 19px; }
+.od-dhead small { color: var(--muted); font-weight: 600; }
+.od-ic-back { display: none; }
+.od-close .ico { width: 22px; height: 22px; }
+.od-dbody { flex: 1; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+.od-dfoot { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+.od-dfoot .btn { flex: 1 1 160px; }
+
+.od-block { padding: 14px 16px; margin-bottom: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.od-block h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.od-block.cancel { border-left: 4px solid var(--peach-brand); }
+.od-plain { color: var(--forest); font-weight: 600; font-size: 14.5px; }
+.od-hint { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 10px; }
+
+.od-dl > div, .od-sum > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.od-dl > div:last-child, .od-sum > div:last-child { border-bottom: 0; }
+.od-dl dt, .od-sum dt { color: var(--muted); font-weight: 600; font-size: 14px; }
+.od-dl dd, .od-sum dd { margin: 0; font-weight: 800; text-align: right; font-size: 14.5px; }
+.od-sum .save { color: var(--success); }
+.od-sum .final { padding: 10px 0; }
+.od-sum .final dt { color: var(--text); font-weight: 800; }
+.od-sum .final dd { font-size: 20px; color: var(--forest); }
+.od-quote { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-tint); font-weight: 600; font-size: 14.5px; }
+.od-quote b { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 2px; }
+
+.od-its li { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 8px 0; }
+.od-its li + li { border-top: 1px solid var(--line); }
+.od-it-img { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; font-size: 26px; background: linear-gradient(135deg, var(--tint), var(--tint-2)); }
+.od-its strong { display: block; font-size: 14.5px; }
+.od-its small { color: var(--muted); font-weight: 600; font-size: 13px; }
+.od-its s { margin-left: 4px; }
+.od-its b { font-size: 15px; }
+
+/* Order timeline */
+.od-tl li { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.od-tl li:last-child { padding-bottom: 0; }
+.od-tl li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 24px; bottom: 2px; width: 2px; background: var(--line); }
+.od-tl li.done:not(:last-child)::after { background: var(--orange-light); }
+.od-dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid var(--peach); background: var(--cream); }
+.od-dot .ico { width: 12px; height: 12px; color: var(--cream); }
+.od-tl .done .od-dot { background: var(--orange); border-color: var(--orange); }
+.od-tl .current .od-dot { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .2); }
+.od-tl strong { display: block; font-size: 14.5px; line-height: 1.2; }
+.od-tl small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.od-tl .todo strong { color: var(--grey); }
+.od-tl .current strong { color: var(--forest); }
+
+/* Delivery progress (information only) */
+.od-stages { display: flex; margin-bottom: 14px; }
+.od-stages li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.od-stages li::before { content: ""; position: absolute; top: 8px; left: -50%; width: 100%; height: 3px; background: var(--line); z-index: 0; }
+.od-stages li:first-child::before { display: none; }
+.od-stages li.done::before, .od-stages li.now::before { background: var(--orange-light); }
+.od-stages span { position: relative; z-index: 1; width: 18px; height: 18px; border-radius: 50%; background: var(--cream); border: 3px solid var(--line); }
+.od-stages .done span { background: var(--orange); border-color: var(--orange); }
+.od-stages .now span { background: var(--cream); border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .2); }
+.od-stages em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.od-stages .done em, .od-stages .now em { color: var(--text); }
+.od-partner { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--card-tint); }
+.od-avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--peach); color: var(--forest); font-weight: 800; flex: none; }
+.od-partner strong { display: block; }
+.od-partner small { display: block; color: var(--muted); font-weight: 600; font-size: 13px; }
+.od-call { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 32px; color: var(--forest); font-weight: 800; font-size: 14px; }
+.od-call .ico { width: 16px; height: 16px; }
+.od-call.plain { margin: 0; }
+.od-eta { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 800; color: var(--forest); }
+.od-eta .ico { width: 18px; height: 18px; }
+.od-demo { margin-top: 12px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px dashed var(--orange-light); background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; }
+.od-demo:hover { background: var(--card-tint); color: var(--forest); }
+
+/* ---------- 5. Dialogs ---------- */
+.od-modal {
+  width: min(420px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 22px;
+  background: var(--card); color: var(--text); box-shadow: 0 24px 60px rgba(22, 58, 35, .35);
+}
+.od-modal::backdrop { background: rgba(22, 58, 35, .5); }
+.od-modal h2 { font-size: 20px; }
+.od-modal p { color: var(--muted); font-weight: 600; margin: 8px 0 16px; }
+.od-reasons { display: flex; flex-direction: column; gap: 8px; }
+.od-reason { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--cream); font-weight: 700; cursor: pointer; }
+.od-reason input { width: 20px; height: 20px; accent-color: var(--orange); flex: none; }
+.od-reason:has(input:checked) { border-color: var(--orange); background: var(--tint); }
+.od-modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.od-modal-actions .btn { flex: 1; }
+.od-modal .btn.od-danger { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+.od-modal .btn.od-danger:hover { background: var(--forest); }
+.od-modal .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 6. Responsive ---------- */
+
+/* Wide desktop: the open order sits beside the list, and the list stays usable */
+@media (min-width: 1280px) {
+  .od-page.has-drawer { margin-right: 450px; }
+}
+
+/* Cards adapt to the width they actually have (the drawer takes space) */
+@container (max-width: 820px) {
+  .od-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main side" "items items" "actions actions"; }
+  .od-side { align-items: flex-end; text-align: right; }
+  .od-items { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+  .od-items li { overflow: visible; }
+  .od-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+  .od-actions .btn { flex: 1 1 150px; }
+}
+@container (max-width: 480px) {
+  .od-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "items" "side" "actions"; }
+  .od-side { align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+}
+
+@media (max-width: 1099px) {
+  .od-head h1 { font-size: 30px; }
+  .od-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .od-head { flex-direction: column; align-items: stretch; margin-bottom: 14px; }
+  .od-head h1 { font-size: 26px; }
+  .od-refresh { width: 100%; min-height: 50px; }
+  .od-toolbar { grid-template-columns: 1fr 1fr; }
+  .od-search { grid-column: 1 / -1; }
+
+  /* four small summary tiles, two per row */
+  #o-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #o-stats .metric { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; padding: 14px; }
+  #o-stats .metric-icon { width: 40px; height: 40px; margin-bottom: 8px; }
+  #o-stats .metric-icon .ico { width: 20px; height: 20px; }
+  #o-stats .metric-value { font-size: 26px; }
+  #o-stats .metric-label { font-size: 13px; }
+
+  .od-card { padding: 14px 16px; }
+  .od-actions .btn { min-height: 50px; flex: 1 1 100%; }
+
+  /* the order opens as a full screen */
+  .od-drawer { width: 100vw; border-left: 0; }
+  .od-ic-back { display: inline; }
+  .od-ic-x { display: none; }
+  .od-dfoot .btn { flex: 1 1 100%; min-height: 52px; }
+  .od-dhead { padding: 12px 14px; }
+  .od-dbody { padding: 14px; }
+  .od-modal-actions { flex-direction: column-reverse; }
+}
+
+/* Links and delivery info that connect Orders with Deliveries and Earnings */
+.od-dline { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--forest); }
+.od-dline .ico { width: 15px; height: 15px; color: var(--orange); flex: none; }
+.od-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 40px; color: var(--forest); font-weight: 800; font-size: 14px; }
+.od-link:hover { text-decoration: underline; }
+.od-link .ico { width: 16px; height: 16px; }

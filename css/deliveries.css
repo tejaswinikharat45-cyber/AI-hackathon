@@ -1,0 +1,266 @@
+/* ============================================================
+   DOBARA PARTNER PORTAL - deliveries.css
+   Only the Deliveries section. Colours and base styles come from
+   styles.css (same orange / cream theme).
+   1. Header and filters   2. Summary cards, tabs, issues panel
+   3. Delivery cards       4. Detail drawer, map, timeline
+   5. Dialogs              6. Responsive
+   ============================================================ */
+
+.dl-hide { display: none !important; }
+
+/* ---------- 1. Header and filters ---------- */
+.dl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 20px; }
+.dl-head h1 { font-size: 34px; font-weight: 800; letter-spacing: -.7px; line-height: 1.1; }
+.dl-head p { color: var(--muted); font-weight: 600; margin-top: 6px; }
+.dl-refresh .ico { width: 18px; height: 18px; }
+
+.dl-toolbar { display: grid; grid-template-columns: 1fr 200px; gap: 10px; margin-bottom: 14px; }
+.dl-search { position: relative; display: block; }
+.dl-search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.dl-search input, .dl-select, .dl-input {
+  width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--cream);
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--text); padding: 0 14px; transition: border-color .15s, box-shadow .15s;
+}
+.dl-search input { padding-left: 44px; }
+.dl-input { padding: 12px 14px; resize: vertical; margin-top: 4px; }
+.dl-search input:focus, .dl-select:focus, .dl-input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .15); }
+.dl-custom { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.dl-custom label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); flex: 1 1 200px; }
+
+/* ---------- 2. Summary cards, tabs, issues panel ---------- */
+.dl-stats { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+.dl-stat { width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: center; }
+.dl-stat.on { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 104, 6, .2), var(--shadow); background: var(--cream); }
+.dl-stat .metric-value { font-size: 30px; }
+.dl-stat .metric-label { font-size: 13.5px; }
+
+.dl-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
+.dl-tabs::-webkit-scrollbar { display: none; }
+.dl-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; flex: none;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 800; font-size: 14.5px; color: var(--forest);
+  transition: background .15s, border-color .15s;
+}
+.dl-tab:hover { border-color: var(--orange-light); }
+.dl-tab.on { background: var(--tint-2); border-color: var(--orange); color: var(--forest); }
+.dl-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--card-tint); color: var(--forest); font-size: 12.5px; text-align: center; }
+.dl-tab.on .dl-count { background: var(--orange-dark); color: var(--forest); }
+.dl-tab.pulse:not(.on) .dl-count { background: var(--orange-dark); color: var(--forest); animation: dl-pulse 2.2s ease-in-out infinite; }
+@keyframes dl-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+.dl-issues { padding: 18px 20px; margin-bottom: 16px; background: var(--card); border-color: var(--line); }
+.dl-issues header h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.dl-issues header .ico { width: 24px; height: 24px; color: var(--orange); }
+.dl-issues header p { color: var(--forest); font-weight: 700; font-size: 14.5px; margin: 6px 0 12px; }
+.dl-issue-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.dl-issue { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.dl-issue.resolved { opacity: .8; background: var(--card); }
+.dl-issue-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.dl-issue-type { font-weight: 700; font-size: 14px; color: var(--forest); }
+.dl-issue-update { font-weight: 600; font-size: 14.5px; }
+.dl-issue small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.dl-issue-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.dl-issue-actions .btn { min-height: 42px; padding: 0 14px; font-size: 14px; }
+.dl-istate { margin-left: auto; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.s-monitoring { background: var(--warn-bg); color: var(--warn); }
+.s-handling { background: var(--info-bg); color: var(--info); }
+.s-resolved { background: var(--success-bg); color: var(--success); }
+
+/* ---------- 3. Delivery cards ---------- */
+.dl-list { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
+.dl-card {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  grid-template-areas: "main partner side actions"; align-items: center; gap: 10px 20px;
+  padding: 16px 20px; cursor: pointer; transition: box-shadow .2s, border-color .2s;
+}
+.dl-card:hover { box-shadow: 0 10px 26px rgba(22, 58, 35, .13); }
+.dl-card:focus-visible { outline: 3px solid var(--orange-accent); }
+.dl-card.fresh { background: var(--tint); border-color: var(--peach); }
+.dl-card.urgent { box-shadow: inset 4px 0 0 var(--orange), var(--shadow); }
+.dl-card.selected { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange), var(--shadow); }
+
+.dl-main { grid-area: main; min-width: 0; }
+.dl-idrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.dl-id { font-size: 17px; }
+.dl-cust { font-weight: 700; margin-top: 6px; }
+.dl-time { color: var(--muted); font-weight: 600; font-size: 13.5px; margin-top: 2px; }
+.dl-items { font-weight: 600; font-size: 14px; margin-top: 6px; color: var(--forest); }
+
+.dl-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.b-awaiting { background: var(--warn-bg); color: var(--warn); }
+.b-assigned { background: var(--info-bg); color: var(--info); }
+.b-arriving { background: var(--info-bg); color: var(--info); }
+.b-handover { background: var(--brand-bg); color: var(--forest); box-shadow: inset 0 0 0 1px var(--orange-light); }
+.b-pickedup { background: var(--info-bg); color: var(--info); }
+.b-outfor { background: var(--info-bg); color: var(--info); }
+.b-delivered { background: var(--success-bg); color: var(--success); }
+.b-issue { background: var(--error-bg); color: var(--error); }
+.b-newtag { background: var(--cream); color: var(--forest); border: 1px solid var(--orange-light); }
+
+.dl-partner { grid-area: partner; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dl-partner strong { display: block; }
+.dl-partner small { display: block; color: var(--muted); font-weight: 600; font-size: 13px; line-height: 1.3; }
+.dl-partner .dl-eta { color: var(--forest); font-weight: 700; margin-top: 2px; }
+.dl-partner.none small { max-width: 220px; }
+.dl-avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none; color: var(--forest); font-weight: 800; font-size: 17px; }
+.dl-avatar.big { width: 52px; height: 52px; font-size: 21px; }
+.dl-avatar.ghost { background: var(--surface-3); color: var(--muted); border: 1.5px dashed var(--peach); }
+
+.dl-side { grid-area: side; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.dl-total { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.dl-note { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.dl-note.info { color: var(--muted); }
+.dl-note.warn { color: var(--forest); background: var(--tint-2); padding: 4px 10px; border-radius: 10px; }
+.dl-note.big { font-size: 14.5px; padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; }
+.dl-note.big.info { background: var(--card-tint); }
+
+.dl-actions { grid-area: actions; display: flex; flex-direction: column; gap: 8px; min-width: 160px; }
+.dl-actions .btn, .dl-dfoot .btn { min-height: 46px; padding: 0 16px; font-size: 14.5px; }
+
+.dl-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 48px 20px; }
+.dl-empty p { color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.dl-foot { text-align: center; margin-top: 18px; }
+
+/* ---------- 4. Detail drawer, map, timeline ---------- */
+.dl-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(480px, 100vw);
+  display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px rgba(22, 58, 35, .18); transform: translateX(105%); visibility: hidden;
+  transition: transform .25s ease, visibility 0s .25s;
+}
+.dl-drawer.open { transform: none; visibility: visible; transition: transform .25s ease; }
+.dl-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(22, 58, 35, .45); }
+.dl-scrim[hidden] { display: none; }
+body.dl-lock { overflow: hidden; }
+
+.dl-dhead { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.dl-dhead > div { flex: 1; min-width: 0; }
+.dl-dhead h2 { font-size: 19px; }
+.dl-dhead small { display: block; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-ic-back { display: none; }
+.dl-close .ico { width: 22px; height: 22px; }
+.dl-dbody { flex: 1; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+.dl-dfoot { display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+.dl-dfoot .btn { flex: 1; }
+
+.dl-block { padding: 14px 16px; margin-bottom: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.dl-block h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.dl-block.issue { border-left: 4px solid var(--orange); background: var(--cream); }
+.dl-block.issue.resolved { border-left-color: var(--sage); }
+.dl-plain { color: var(--forest); font-weight: 600; font-size: 14.5px; }
+.dl-hint { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 8px; }
+.dl-hint.centered { text-align: center; margin: 4px 8px 12px; }
+.dl-quote { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-tint); font-weight: 600; font-size: 14.5px; }
+.dl-quote b { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 2px; }
+.dl-reassure { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; color: var(--success); font-weight: 800; font-size: 14px; }
+.dl-reassure .ico { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+
+.dl-dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.dl-dl > div:last-child { border-bottom: 0; }
+.dl-dl dt { color: var(--muted); font-weight: 600; font-size: 14px; flex: none; }
+.dl-dl dd { margin: 0; font-weight: 800; text-align: right; font-size: 14.5px; min-width: 0; overflow-wrap: anywhere; }
+.dl-dl dd.strong { font-size: 18px; color: var(--forest); }
+.dl-its li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-weight: 700; font-size: 14.5px; }
+
+.dl-pcard { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.dl-pcard strong { display: block; font-size: 17px; }
+.dl-pcard small { color: var(--muted); font-weight: 700; }
+.dl-callbtn { margin-top: 10px; min-height: 46px; width: 100%; }
+.dl-callbtn .ico, .dl-block .btn .ico { width: 18px; height: 18px; }
+
+/* Map (an illustration, not real tracking) */
+.dl-mapbox { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.dl-map { display: block; width: 100%; height: auto; aspect-ratio: 320 / 190; max-height: 240px; }
+.dl-sim { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(253, 246, 235, .95); font-size: 12px; font-weight: 800; color: var(--muted); }
+.dl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--forest); }
+.dl-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.dl-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dl-legend i.line { width: 22px; height: 0; border-radius: 0; border-top: 3px dashed var(--orange); }
+
+/* Timeline */
+.dl-tl li { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.dl-tl li:last-child { padding-bottom: 0; }
+.dl-tl li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 24px; bottom: 2px; width: 2px; background: var(--line); }
+.dl-tl li.done:not(:last-child)::after { background: var(--orange-light); }
+.dl-dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid var(--peach); background: var(--cream); }
+.dl-dot .ico { width: 12px; height: 12px; color: var(--cream); }
+.dl-tl .done .dl-dot { background: var(--orange); border-color: var(--orange); }
+.dl-tl .current .dl-dot { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245, 104, 6, .2); }
+.dl-tl strong { display: block; font-size: 14.5px; line-height: 1.2; }
+.dl-tl small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.dl-tl .todo strong { color: var(--grey); }
+.dl-tl .current strong { color: var(--forest); }
+
+.dl-demo { width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--orange-light); background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; }
+.dl-demo:hover { background: var(--card-tint); color: var(--forest); }
+
+/* ---------- 5. Dialogs ---------- */
+.dl-modal {
+  width: min(420px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 22px;
+  background: var(--card); color: var(--text); box-shadow: 0 24px 60px rgba(22, 58, 35, .35);
+}
+.dl-modal::backdrop { background: rgba(22, 58, 35, .5); }
+.dl-modal h2 { font-size: 20px; }
+.dl-modal p { color: var(--muted); font-weight: 600; margin: 8px 0 12px; }
+.dl-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.dl-modal-actions .btn { flex: 1; }
+.dl-modal .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 6. Responsive ---------- */
+@media (min-width: 1280px) {
+  .dl-page.has-drawer { margin-right: 450px; }
+}
+
+/* Cards adapt to the width they really have (the drawer takes space) */
+@container (max-width: 860px) {
+  .dl-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main side" "partner partner" "actions actions"; }
+  .dl-side { align-items: flex-end; text-align: right; }
+  .dl-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+  .dl-actions .btn { flex: 1 1 150px; }
+}
+@container (max-width: 480px) {
+  .dl-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "partner" "side" "actions"; }
+  .dl-side { align-items: center; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 6px 12px; }
+}
+
+@media (max-width: 1099px) {
+  .dl-head h1 { font-size: 30px; }
+  .dl-stats { grid-template-columns: repeat(2, 1fr); }
+  .dl-stats .dl-stat:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  .dl-head { flex-direction: column; align-items: stretch; margin-bottom: 14px; }
+  .dl-head h1 { font-size: 26px; }
+  .dl-refresh { width: 100%; min-height: 50px; }
+  .dl-toolbar { grid-template-columns: 1fr; }
+
+  /* small summary tiles, two per row (the last one spans the row) */
+  #d-stats { gap: 10px; }
+  #d-stats .metric { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; padding: 14px; }
+  #d-stats .metric-icon { width: 40px; height: 40px; margin-bottom: 8px; }
+  #d-stats .metric-icon .ico { width: 20px; height: 20px; }
+  #d-stats .metric-value { font-size: 26px; }
+  #d-stats .metric-label { font-size: 13px; }
+
+  .dl-issues { padding: 16px; }
+  .dl-issue-list { grid-template-columns: 1fr; }
+  .dl-card { padding: 14px 16px; }
+  .dl-actions .btn { min-height: 50px; flex: 1 1 100%; }
+
+  /* the delivery opens as a full screen */
+  .dl-drawer { width: 100vw; border-left: 0; }
+  .dl-ic-back { display: inline; }
+  .dl-ic-x { display: none; }
+  .dl-dfoot .btn { min-height: 52px; }
+  .dl-dhead { padding: 12px 14px; }
+  .dl-dbody { padding: 14px; }
+  .dl-block .btn, .dl-callbtn { min-height: 48px; }
+  .dl-modal-actions { flex-direction: column-reverse; }
+}
+
+/* Links that connect Deliveries with Orders and Earnings */
+.dl-link { display: inline-flex; align-items: center; gap: 6px; margin: 10px 14px 0 0; min-height: 40px; color: var(--forest); font-weight: 800; font-size: 14px; }
+.dl-link:hover { text-decoration: underline; }
+.dl-link .ico { width: 16px; height: 16px; }
