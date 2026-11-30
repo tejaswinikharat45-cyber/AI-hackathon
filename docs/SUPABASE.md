@@ -21,7 +21,7 @@ Today the customer app keeps everything in the browser (`dobara/lib/store.tsx`, 
 
 ## 2. Give each app the keys
 
-Each app gets a file called `.env.local` (it is git-ignored, never commit it):
+The customer app (Next.js) gets a file called `.env.local` (it is git-ignored, never commit it). The plain HTML apps use the config file shown in step 3 instead:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
@@ -36,13 +36,34 @@ Install the client once per app: `npm install @supabase/supabase-js`.
 
 ## 3. How three apps on different devices fit together
 
-You have two good options. For a hackathon, pick **A**.
+The three front ends already exist in this repository as separate apps, so keep them separate and point all three at the **same Supabase project**:
 
-**A. One codebase, three roles (fastest).** Keep a single Next.js app and add role-based areas: the customer screens at `/`, the restaurant dashboard at `/vendor`, the rider screens at `/rider`. Deploy once. On the vendor's tablet open `…/vendor`, on the rider's phone open `…/rider`. They sign in with different accounts, and the account's `role` (customer / vendor / rider) decides which area opens.
+| App | Where it lives | Role in Supabase | Built with |
+|---|---|---|---|
+| Customer app | `dobara/` | `customer` | Next.js (npm) |
+| Restaurant portal | repo root: `index.html`, `js/`, `css/`, `data/` | `vendor` | plain HTML/JS, mock data in `localStorage` and `data/*.json` |
+| NGO page | `ngo.html` | `ngo` | plain HTML/JS |
+| Delivery partner app | `deliver/` | `rider` | plain HTML/JS, mock data in `localStorage` |
 
-**B. Three separate apps.** Cleaner for a real product: `apps/customer`, `apps/vendor`, `apps/rider` plus a shared package for the Supabase client and types. Costs more setup time; the Supabase side is identical.
+The apps run on different devices (a customer's phone, a restaurant's tablet, a rider's phone), and each one just needs the Supabase URL and anon key. The database, the security rules and the keys are the same for all of them.
 
-Either way, the database, the security rules and the keys are the same.
+**How each kind of app connects**
+
+- **Customer app (Next.js):** `npm install @supabase/supabase-js`, keys in `dobara/.env.local` (see step 2).
+- **The plain HTML apps:** no build step needed. Create one small file in each app, for example `js/supabase-config.js`:
+
+  ```js
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  export const supabase = createClient(
+    'https://YOUR-PROJECT.supabase.co',
+    'YOUR-ANON-PUBLIC-KEY'            // the anon key is meant to be public
+  );
+  ```
+
+  and load your scripts as `<script type="module">`. Pin the library version before launch.
+- Where the plain apps keep mock data in `localStorage` or `data/*.json` (listings, store, support tickets), replace those reads and writes with `supabase.from(...)` calls. The table for each is in `supabase/schema.sql`.
+
+Sign-in: customers use Supabase Auth; the restaurant and rider apps sign in with accounts whose `role` in `profiles` is `vendor` or `rider`. The mock OTP sign-in in `deliver/` is replaced by Supabase phone/email auth.
 
 ## 4. What each app does with the data
 
