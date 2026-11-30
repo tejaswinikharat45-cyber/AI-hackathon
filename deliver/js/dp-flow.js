@@ -136,7 +136,7 @@ DP.Flow = (function () {
         <div><small>${toShop ? "To restaurant" : "To customer"}</small><strong>${esc(toShop ? x.restaurantName : x.deliveryArea)}</strong></div></div>`;
     }
     const dirs = ["accepted", "heading_pickup", "picked_up", "heading_customer"].includes(s)
-      ? `<details class="o-card fl-dir" open><summary><span>${ico("i-arrow")} Directions · ${L.km.toFixed(1)} km · ${L.min} min</span>${ico("i-chev", "acc-chev")}</summary>
+      ? `<details class="o-card acc fl-dir" open><summary><span>${ico("i-arrow")} Directions · ${L.km.toFixed(1)} km · ${L.min} min</span>${ico("i-chev", "acc-chev")}</summary>
          <ol id="fl-list">${L.steps.map((p, i) => `<li data-i="${i}" class="${moving(x) && i === pointAt(L, st.p).seg ? "cur" : ""}">${arrow(p.angle)}<span>${esc(p.text)}</span><small>${p.end ? "" : fm(p.meters)}</small></li>`).join("")}</ol></details>` : "";
     return `${back}<section class="fl-wrap"><div class="fl-head"><div><h2>${esc(x.orderId)}</h2><p class="tiny">${esc(x.restaurantName)} to ${esc(x.deliveryArea)}</p></div>${DP.Orders.chip(s)}</div>
       ${stepper}<div class="o-card fl-map">${mapSvg(x)}<span class="fl-sim">Simulated route</span></div>

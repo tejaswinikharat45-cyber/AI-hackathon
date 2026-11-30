@@ -54,7 +54,8 @@
 /* directions */
 .fl-dir ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .fl-dir li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; font-weight: 700; }
-.fl-dir li span { flex: 1; } .fl-dir li small { font-weight: 700; }
+.fl-dir li > span:not(.fl-arrow) { flex: 1; } .fl-dir li small { font-weight: 700; }
+.fl-dir li .fl-arrow { flex: none; }
 .fl-dir li .fl-arrow { width: 28px; height: 28px; background: var(--olive); } .fl-dir li .fl-arrow .ico { width: 16px; height: 16px; }
 .fl-dir li.cur { background: var(--light-orange); } .fl-dir li.cur .fl-arrow { background: var(--orange); }
 .fl-dir summary span { display: flex; gap: 8px; align-items: center; }
