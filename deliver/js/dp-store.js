@@ -134,7 +134,7 @@ DP.Store = (function () {
     // an upload that was interrupted by a refresh did not finish
     S.accounts.forEach((a) => Object.keys(a.app.docs).forEach((k) => { if (a.app.docs[k].status === "uploading") delete a.app.docs[k]; }));
   }
-  function persist() { try { localStorage.setItem(C.storageKey, JSON.stringify(S)); } catch (e) { /* storage blocked */ } }
+  function persist() { try { localStorage.setItem(C.storageKey, JSON.stringify(S)); } catch (e) { /* storage blocked */ } if (DP.Cloud) DP.Cloud.touch(); }
   function save() {
     clearTimeout(timer);
     timer = setTimeout(() => { persist(); document.dispatchEvent(new CustomEvent("dp:saved")); }, 250);

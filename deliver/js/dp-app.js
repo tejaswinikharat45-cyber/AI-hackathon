@@ -357,3 +357,4 @@ window.addEventListener("hashchange", render);
 window.addEventListener("beforeunload", () => DP.Store.flush());
 DP.Store.load();
 render();
+if (DP.Cloud) DP.Cloud.init();   // load saved partner data from Supabase (falls back to local data)

@@ -183,6 +183,7 @@ DP.dev = {
         <div class="dev-btns"><button type="button" data-act="dev-sup-load">Load sample tickets</button><button type="button" data-act="dev-sup-clear">Clear (empty state)</button><button type="button" data-act="dev-sup-fb">Reset FAQ feedback</button></div>
         ${tks.map((t) => `<label class="dl">${t.id.slice(-4)} ${esc(t.title)}<select data-dev="ticket-status" data-id="${t.id}">${Object.keys(DP.Support.ST).map((k) => `<option value="${k}" ${t.status === k ? "selected" : ""}>${DP.Support.ST[k]}</option>`).join("")}</select></label>`).join("")}`;
     } else body += '<p class="tiny">Sign in as a demo applicant to change their application.</p>';
+    if (DP.Cloud) body += DP.Cloud.panel();
     body += `<button type="button" class="dev-act danger" data-act="dev-reset">Reset all demo data</button>`;
     root.innerHTML = `<div class="dev-scrim" data-act="dev-toggle"></div>
       <aside class="dev" role="dialog" aria-label="Development Demo Controls">
