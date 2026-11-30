@@ -165,8 +165,9 @@ OPS.order = function (a, id) {
       <strong>${DP.Ops.rupees(done ? x.earnedAmount : x.estimatedPayout)}</strong>
       <small>${x.mock && DP.isDev ? "Demo value, not real earnings." : done ? "" : "This is an estimate."}</small></section>
     <section class="o-card"><h3 class="od-h">Status timeline</h3>${timelineHtml(x)}</section>
-    ${done ? "" : `<section class="o-card next-step"><h3 class="od-h">What's next</h3><p><strong>Your delivery workflow will appear here.</strong></p>
-      <p>Pickup instructions, verification and delivery steps will be available when the delivery workflow is activated.</p></section>`}`;
+    ${done ? "" : `<section class="o-card next-step"><h3 class="od-h">What's next</h3><p><strong>Follow the route step by step.</strong></p>
+      <p>Open navigation for directions to the restaurant and then to the delivery address.</p>
+      <a class="btn btn-primary btn-block" href="#/app/navigate/${esc(x.orderId)}">${x.status === "accepted" ? "Start delivery" : "Continue delivery"}</a></section>`}`;
 };
 
 // ---------- tab clicks ----------
