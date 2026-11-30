@@ -20,7 +20,7 @@ export default function Page() {
 function DonateFlow() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { available, donations, donate, ready } = useStore();
+  const { available, donations, donate, ready, remote, user } = useStore();
   const [qty, setQty] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
@@ -48,8 +48,12 @@ function DonateFlow() {
   const change = (listingId: string, delta: number, max: number) =>
     setQty((s) => ({ ...s, [listingId]: Math.max(0, Math.min(max, (s[listingId] ?? 0) + delta)) }));
 
-  const submit = () => {
-    const res = donate(
+  const submit = async () => {
+    if (remote && !user) {
+      router.push(`/login?next=/donate/${ngo.id}`);
+      return;
+    }
+    const res = await donate(
       ngo.id,
       items.map((l) => ({ listingId: l.id, qty: qty[l.id] ?? 0 })),
       note,

@@ -10,7 +10,8 @@ import { useDist, useStore, type OrderMode } from "@/lib/store";
 
 export default function Checkout() {
   const router = useRouter();
-  const { cart, placeOrder, ready, location } = useStore();
+  const { cart, placeOrder, ready, location, remote, user } = useStore();
+  const [busy, setBusy] = useState(false);
   const dist = useDist();
   const [mode, setMode] = useState<OrderMode>("delivery"); // delivery first, like the cart total
   const [error, setError] = useState("");
@@ -31,19 +32,25 @@ export default function Checkout() {
     );
   }
 
-  const onPlace = () => {
+  const onPlace = async () => {
     if (mode === "delivery" && !hasAddress) {
       setError("Please choose your delivery location first.");
       return;
     }
-    const order = placeOrder(
+    if (remote && !user) {
+      router.push("/login?next=/checkout");
+      return;
+    }
+    setBusy(true);
+    const order = await placeOrder(
       payLabel,
       mode === "delivery"
         ? { mode, deliverTo: { address: `${location.label}, ${location.address}`, area: location.area } }
         : { mode },
     );
-    if (!order) {
-      setError("Someone just grabbed some of these. Please review your cart.");
+    setBusy(false);
+    if (typeof order === "string") {
+      setError(order);
       return;
     }
     router.replace(`/orders/${order.id}`);
@@ -177,9 +184,10 @@ export default function Checkout() {
         )}
         <button
           onClick={onPlace}
-          className="w-full rounded-xl bg-brand py-4 text-base font-bold text-white hover:bg-brand-dark"
+          disabled={busy}
+          className="w-full rounded-xl bg-brand py-4 text-base font-bold text-white hover:bg-brand-dark disabled:opacity-60"
         >
-          Place {mode === "delivery" ? "Delivery " : ""}Order · ₹{total}
+          {busy ? "Placing your order…" : remote && !user ? "Log in to place order" : `Place ${mode === "delivery" ? "Delivery " : ""}Order · ₹${total}`}
         </button>
       </div>
     </div>

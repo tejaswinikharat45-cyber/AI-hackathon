@@ -360,15 +360,16 @@ export interface Vendor {
   description: string;
 }
 
-export const VENDORS: Vendor[] = (() => {
+function buildVendors(descriptions?: Record<string, string | null>): Vendor[] {
   const groups = new Map<string, Listing[]>();
   for (const l of LISTINGS) groups.set(l.vendor, [...(groups.get(l.vendor) ?? []), l]);
   return [...groups.entries()].map(([name, items]) => {
     const best = [...items].sort((a, b) => b.rating - a.rating)[0];
     const categories = [...new Set(items.map((i) => i.category))];
     const maxDiscount = Math.max(...items.map((i) => Math.round(((i.originalPrice - i.price) / i.originalPrice) * 100)));
+    const slug = slugify(name);
     return {
-      slug: slugify(name),
+      slug,
       name,
       area: items[0].area,
       rating: Math.round((items.reduce((n, i) => n + i.rating, 0) / items.length) * 10) / 10,
@@ -377,10 +378,22 @@ export const VENDORS: Vendor[] = (() => {
       items,
       cover: best.art,
       maxDiscount,
-      description: `Fresh ${categories.join(", ").toLowerCase()} from ${items[0].area}, rescued at up to ${maxDiscount}% off.`,
+      description: descriptions?.[slug] || `Fresh ${categories.join(", ").toLowerCase()} from ${items[0].area}, rescued at up to ${maxDiscount}% off.`,
     };
   });
-})();
+}
+
+export const VENDORS: Vendor[] = buildVendors();
+
+/**
+ * Swap the built-in sample catalog for the live one from the database.
+ * The arrays are changed in place so every module that imported them sees the new data.
+ */
+export function replaceCatalog(listings: Listing[], ngoOrders: NgoOrder[], vendorDescriptions: Record<string, string | null>) {
+  LISTINGS.splice(0, LISTINGS.length, ...listings);
+  NGO_ORDERS.splice(0, NGO_ORDERS.length, ...ngoOrders);
+  VENDORS.splice(0, VENDORS.length, ...buildVendors(vendorDescriptions));
+}
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug);
 

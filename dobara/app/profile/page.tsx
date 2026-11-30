@@ -50,7 +50,8 @@ function Row({
 
 export default function Profile() {
   const router = useRouter();
-  const { orders, saved, name, setName, vegMode, setVegMode, location, addresses, donations } = useStore();
+  const { orders, saved, name: rawName, setName, vegMode, setVegMode, location, addresses, donations, remote, user, signOut } = useStore();
+  const name = rawName || (remote && !user ? "Guest" : "Demo Customer");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
 
@@ -59,7 +60,11 @@ export default function Profile() {
   const savedRs = collected.reduce((n, o) => n + o.savings, 0);
   const tier = meals >= 10 ? "Gold rescuer" : meals >= 3 ? "Silver rescuer" : "New rescuer";
 
-  const logout = () => router.push("/");
+  const logout = async () => {
+    if (remote && !user) return router.push("/login?next=/profile");
+    if (remote) await signOut();
+    router.push("/");
+  };
 
   return (
     <div className="pb-32 lg:mx-auto lg:max-w-2xl">
@@ -110,7 +115,8 @@ export default function Profile() {
             ) : (
               <>
                 <p className="break-words font-display text-2xl font-bold leading-tight">{name}</p>
-                <button
+                {user && <p className="break-all text-xs text-white/70">{user.email}</p>}
+                {remote && !user ? null : <button
                   onClick={() => {
                     setDraft(name);
                     setEditing(true);
@@ -118,7 +124,7 @@ export default function Profile() {
                   className="mt-3 flex items-center gap-1 text-[15px] font-medium text-white/90"
                 >
                   Edit profile <span aria-hidden>▸</span>
-                </button>
+                </button>}
               </>
             )}
           </div>
@@ -229,7 +235,7 @@ export default function Profile() {
       </section>
 
       <button onClick={logout} className="mx-4 mt-5 block w-[calc(100%-2rem)] rounded-2xl border border-brand py-3.5 text-center text-[17px] font-bold text-brand">
-        Log Out
+        {remote && !user ? "Log In / Sign Up" : "Log Out"}
       </button>
     </div>
   );

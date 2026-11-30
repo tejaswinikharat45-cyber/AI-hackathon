@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icons";
 import { ScreenHeader } from "@/components/ui";
@@ -39,7 +40,8 @@ const FAQS = [
 ];
 
 export default function Help() {
-  const { orders, reports, reportIssue, ready } = useStore();
+  const { orders, reports, reportIssue, ready, remote, user } = useStore();
+  const router = useRouter();
   const [orderId, setOrderId] = useState("");
   const [type, setType] = useState("");
   const [details, setDetails] = useState("");
@@ -48,6 +50,10 @@ export default function Help() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (remote && !user) {
+      router.push("/login?next=/help");
+      return;
+    }
     if (!type) {
       setError("Please choose what went wrong.");
       return;

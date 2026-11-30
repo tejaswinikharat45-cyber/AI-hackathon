@@ -6,11 +6,13 @@ import { EmptyState, ScreenHeader } from "@/components/ui";
 import { STATUS_LABEL, getListing, useStore } from "@/lib/store";
 
 export default function Orders() {
-  const { orders, ready } = useStore();
+  const { orders, ready, remote, user, authReady } = useStore();
   return (
     <div className="pb-28">
       <ScreenHeader title="Orders" back={null} />
-      {ready && orders.length === 0 ? (
+      {ready && remote && authReady && !user ? (
+        <EmptyState text="Log in to see your orders." cta="Log in" href="/login?next=/orders" />
+      ) : ready && orders.length === 0 ? (
         <EmptyState text="No orders yet. Rescue your first box tonight." cta="Browse food" href="/browse" />
       ) : (
         <ul className="grid gap-3 px-4 md:grid-cols-2">

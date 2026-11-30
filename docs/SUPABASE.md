@@ -9,7 +9,50 @@ Short version: **all three apps talk to the same Supabase project.** Supabase is
                                        └─ Storage (food photos)
 ```
 
-Today the customer app keeps everything in the browser (`dobara/lib/store.tsx`, `localStorage`), so nothing is shared. Connecting Supabase replaces that one file's internals; the screens barely change.
+## Status: connected (read this first)
+
+The project is created, the database is installed and seeded, and **the customer app is wired to it** (`dobara/lib/store.tsx`, `dobara/lib/remote.ts`, `dobara/lib/supabase.ts`). The sections below explain the design and how the restaurant and delivery apps join in.
+
+**To run the customer app against the database**
+
+1. Copy `dobara/.env.example` to `dobara/.env.local` and fill in the project URL and the *publishable (anon)* key. These two values are safe in a browser. Never use the `service_role` key in an app.
+2. `cd dobara`, then `npm run dev`. Without the two values the app still works on its built-in demo data in the browser.
+
+**Demo accounts** (password `Dobara#Demo26`; change or delete them before any real launch)
+
+| Role | Email | What it can do |
+|---|---|---|
+| Customer | `customer.demo@example.com` | order, donate, track, report |
+| Restaurant | `vendor.demo@example.com` | owns Burger House: sees its orders, prepares them, edits its own dishes |
+| Delivery | `rider.demo@example.com` | sees open deliveries, accepts one, delivers with the customer's code |
+
+Anyone can also create a customer account on the app's `/login` page. Roles `vendor`, `rider` and `ngo` are only given by an admin editing `profiles.role`.
+
+**Files**
+
+- `supabase/schema.sql` then `supabase/migrations/002_handover_privacy_stock.sql` then `supabase/seed.sql`: run in this order on a brand-new project (the connected project already has them).
+- Money-critical steps are database functions, not app code: `place_orders`, `donate`, `set_order_status`, `confirm_handover`. Stock is locked per row, so two people can never buy the last portion, and a cart is all-or-nothing.
+- **Demo switch:** the "Demo:" buttons on tracking screens call `demo_advance_order` / `demo_advance_donation`, which only work while `app_settings.demo_mode` is true. For real use run: `update app_settings set value = 'false' where key = 'demo_mode';`.
+
+**How the other two apps connect (they are plain HTML)**
+
+```html
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+  const sb = createClient("https://YOUR-PROJECT.supabase.co", "YOUR-PUBLISHABLE-KEY");
+  await sb.auth.signInWithPassword({ email, password });                 // vendor or rider account
+  const { data } = await sb.from("orders").select("*, order_items(*)");  // restaurants see only their own orders
+  await sb.rpc("set_order_status", { p_order_id: "DBR-XXXXX", p_status: "preparing" });
+  await sb.rpc("confirm_handover", { p_order_id: "DBR-XXXXX", p_otp: "4821" }); // customer's code completes an order
+  // riders: sb.rpc("open_deliveries") lists jobs; accept with set_order_status(..., "rider_to_restaurant")
+</script>
+```
+
+Restaurants and riders subscribe with `sb.channel(...).on("postgres_changes", { table: "orders", ... })` to get new orders live.
+
+**Known limits (hackathon scope):** payments are cash only (no real payment provider); `distance_km` is a fixed demo value per dish; food photos are served from this public GitHub repository, so the repo must stay public (or move the images to Supabase Storage); in Supabase Auth, turn off "Confirm email" so new sign-ups can log in at once, and turn on "Leaked password protection" (a dashboard setting).
+
+Originally the customer app kept everything in the browser (`localStorage`), so nothing was shared. The text below describes that move.
 
 ## 1. Create the project (about 10 minutes)
 
