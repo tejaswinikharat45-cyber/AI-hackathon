@@ -1,0 +1,53 @@
+{
+  "restaurants": [
+    { "id": "main", "name": "The Bake House" },
+    { "id": "second", "name": "The Bake House - Indiranagar" }
+  ],
+  "navItems": [
+    { "route": "dashboard", "label": "Dashboard", "icon": "i-dashboard" },
+    { "route": "listings", "label": "Listings", "icon": "i-listings" },
+    { "route": "orders", "label": "Orders", "icon": "i-orders" },
+    { "route": "bulk", "label": "Bulk Orders", "icon": "i-ngo" },
+    { "route": "deliveries", "label": "Deliveries", "icon": "i-truck" },
+    { "route": "earnings", "label": "Earnings & Impact", "icon": "i-rupee", "also": ["impact"] },
+    { "route": "support", "label": "Support", "icon": "i-support" },
+    { "route": "profile", "label": "Profile", "icon": "i-profile" }
+  ],
+  "metrics": [
+    { "label": "Active Listings", "value": "12", "icon": "i-bag", "route": "listings" },
+    { "label": "Today's Orders", "value": "18", "icon": "i-clipboard", "route": "orders" },
+    { "label": "Today's Revenue", "value": "₹2,450", "icon": "i-rupee", "route": "earnings" },
+    { "label": "Active Deliveries", "value": "4", "icon": "i-truck-solid", "route": "deliveries" }
+  ],
+  "alerts": [
+    { "icon": "i-bag", "text": "2 orders awaiting preparation", "action": "View orders", "route": "orders" },
+    { "icon": "i-truck", "text": "1 delivery partner arriving shortly", "action": "Track delivery", "route": "deliveries" },
+    { "icon": "i-listings", "text": "3 listings running low", "action": "View listings", "route": "listings" }
+  ],
+  "foodSaved": { "kg": 18, "meals": 36 },
+  "quickActions": [
+    { "label": "Create New Listing", "icon": "i-plus", "route": "listings/new", "primary": true },
+    { "label": "View Orders", "icon": "i-list", "route": "orders" },
+    { "label": "Track Deliveries", "icon": "i-truck", "route": "deliveries" },
+    { "label": "Contact Dobara", "icon": "i-headset", "action": "support" }
+  ],
+  "statusLabels": { "new": "New", "preparing": "Preparing", "ready": "Ready for Pickup" },
+  "recentOrders": [
+    { "id": "DB1048", "emoji": "🍫", "qty": 2, "item": "Brownie Box", "value": 180, "pickup": "7:20–7:40 PM", "status": "preparing" },
+    { "id": "DB1047", "emoji": "🧁", "qty": 1, "item": "Muffin Box", "value": 120, "pickup": "7:30–8:00 PM", "status": "ready" },
+    { "id": "DB1046", "emoji": "🍰", "qty": 1, "item": "Cake Slice", "value": 90, "pickup": "7:45–8:15 PM", "status": "new" }
+  ],
+  "deliverySummary": {
+    "active": 4,
+    "rows": [
+      { "count": 1, "label": "partner approaching restaurant", "tone": "orange" },
+      { "count": 2, "label": "orders on the way", "tone": "amber" },
+      { "count": 1, "label": "delivery completed", "tone": "green" }
+    ]
+  },
+  "notifications": [
+    { "id": 1, "text": "New order #DB1046 is waiting for you", "time": "2 min ago", "unread": true },
+    { "id": 2, "text": "Delivery partner Ravi is 5 minutes away", "time": "8 min ago", "unread": true },
+    { "id": 3, "text": "Your listing \"Croissant Box\" is almost sold out", "time": "1 hr ago", "unread": false }
+  ]
+}

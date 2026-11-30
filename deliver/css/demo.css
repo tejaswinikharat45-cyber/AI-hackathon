@@ -1,0 +1,17 @@
+/* ============================================================
+   DOBARA DELIVERY PARTNER - INCOMING REQUEST CARD (demo.css)
+   Official palette only.
+   ============================================================ */
+.offer { display: grid; gap: 10px; border: 2px solid var(--orange); background: var(--light-orange); animation: of-in .25s ease-out; }
+.of-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.of-top h2 { font-size: 1.05rem; font-weight: 800; }
+.of-timer { font-variant-numeric: tabular-nums; }
+.of-rest { font-size: 1.15rem; font-weight: 800; }
+.of-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1px dashed var(--gold); }
+.of-meta dt { font-size: .8125rem; font-weight: 700; }
+.of-meta dd { font-weight: 800; }
+.of-bar { height: 8px; border-radius: 999px; background: var(--cream); overflow: hidden; }
+.of-bar span { display: block; height: 100%; background: var(--orange); border-radius: 999px; transition: width 1s linear; }
+.of-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@keyframes of-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .offer { animation: none; } .of-bar span { transition: none; } }

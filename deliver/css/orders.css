@@ -1,0 +1,57 @@
+/* ============================================================
+   DOBARA DELIVERY PARTNER - MY ORDERS (orders.css)
+   Official palette only.
+   ============================================================ */
+/* tabs */
+.otabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--ivory); border: 1px solid var(--olive); border-radius: 14px; padding: 4px; }
+.otab { font: inherit; font-weight: 800; font-size: .9375rem; min-height: 48px; border: 0; border-radius: 10px; background: transparent; color: var(--forest); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px; }
+.otab-n { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--olive); font-size: .8125rem; display: inline-grid; place-items: center; }
+.otab.on { background: var(--forest); color: var(--cream); }
+.otab.on .otab-n { background: var(--orange); color: var(--forest); }
+
+/* order cards */
+.ord-list { display: grid; gap: 12px; }
+.ord { display: grid; gap: 10px; }
+.ord-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ord-top > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.ord-id { font-size: 1.05rem; font-weight: 800; }
+.ord-rest { font-weight: 800; font-size: 1.05rem; }
+.ord-route { display: grid; gap: 8px; position: relative; }
+.ord-route li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+.ord-route small { display: block; font-weight: 600; font-size: .8125rem; }
+.rt-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: none; border: 3px solid var(--forest); background: var(--cream); }
+.rt-b { background: var(--orange); border-color: var(--orange); }
+.ord-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; padding-top: 10px; border-top: 1px dashed var(--olive); }
+.ord-meta dt { font-size: .8125rem; font-weight: 700; }
+.ord-meta dd { font-weight: 800; }
+.ord-done { background: var(--ivory); }
+.demo-tag { font-size: .72rem; }
+
+/* home active card */
+.act-order { display: grid; gap: 6px; }
+.act-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.act-rest { font-weight: 800; }
+.act-route { font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+.act-route .ico { width: 16px; height: 16px; }
+
+/* detail */
+.od-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.od-id { font-size: 1.5rem; font-weight: 800; }
+.od-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.od-h { font-size: .9375rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.od-name { font-size: 1.15rem; font-weight: 800; }
+.od-addr { font-weight: 600; margin-bottom: 6px; }
+.od-addr + .notice, .od-addr + .tiny { margin-top: 8px; }
+.earn { display: grid; gap: 2px; text-align: center; background: var(--light-orange); border-color: var(--gold); }
+.earn span { font-weight: 700; }
+.earn strong { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.next-step { background: var(--sage-light); border-color: var(--sage); display: grid; gap: 4px; }
+.next-step p { font-weight: 600; font-size: .9375rem; }
+.od-chips .chip { white-space: normal; }
+
+@media (min-width: 640px) {
+  .ord-list { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 900px) {
+  .o-main:has(.od-head) { max-width: 680px; }
+}

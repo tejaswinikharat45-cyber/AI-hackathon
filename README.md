@@ -1,38 +1,61 @@
-# Dobara: Good Food. Again.
+# Dobara
 
-A hyperlocal marketplace that connects restaurants, bakeries and cafes with nearby customers and NGOs, so edible surplus food is sold at a discount (or donated) instead of being thrown away.
+**Good food. Second chances.** A food-rescue platform prototype. Frontend only, using mock data. There is no backend.
 
-Built for a hackathon. Product brief: *Food Rescue Marketplace, MVP v1.0*.
-
-## What's here
+## What's inside
 
 | Path | What it is |
 |---|---|
-| [`dobara/`](dobara) | **Customer app**: Next.js 16, React 19, Tailwind 4. Browse restaurants, order for pickup or delivery, track a delivery on a map (mock), donate meals to NGOs. |
-| [`supabase/schema.sql`](supabase/schema.sql) | Starting database schema (tables, row-level security, order and donation functions) for connecting all three apps to Supabase. |
-| [`docs/SUPABASE.md`](docs/SUPABASE.md) | How to connect the customer, vendor and rider apps to one Supabase project. |
+| `index.html`, `css/`, `js/`, `data/`, `assets/` | Restaurant partner portal |
+| `deliver/` | Delivery partner platform: onboarding, approval status, and the operational app (Home, My Orders, Earnings, Help & Support, Profile, Settings, Notifications) |
 
-Planned next: **vendor app** (list surplus, confirm orders, see impact) and **rider app** (accept and deliver orders).
+## Run it
 
-## Run the customer app
+No build step. Serve the folder with any static server and open the pages:
 
-```bash
+```
+npx http-server -p 8123
+```
+
+- Restaurant portal: `http://localhost:8123/`
+- Delivery partner app: `http://localhost:8123/deliver/index.html?dev=1`
+
+Opening `deliver/index.html` directly from disk also works in most browsers.
+
+## Delivery partner demo
+
+- Click **Demo controls** on the landing page to open a sample applicant (the approved one is Farhan Qureshi).
+- Or sign in with mobile `9876500005` and the mock OTP `123456`.
+- Developer controls (demo orders, earnings, payouts, support tickets) appear only on localhost or with `?dev=1`.
+- Real users start with empty Orders, Earnings and Support.
+
+## What is mocked
+
+Sign-in and OTP, document uploads, application review, orders, earnings, payouts and support tickets. Everything is stored in the browser (`localStorage`). Passwords and file contents are never stored.
+
+## Needs real data or a backend
+
+Official contact details and emergency information, payout rules and earnings formula, the Dobara logo file for the delivery app (a text wordmark is used for now), and real authentication, storage and support systems.
+
+## Customer app (`dobara/`)
+
+The customer-facing app: browse restaurants, order for pickup or delivery, track a delivery on a map (mock), and donate meals to NGOs. Built with Next.js 16, React 19 and Tailwind 4; layouts adapt to phone, tablet and desktop.
+
+```
 cd dobara
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-Production build: `npm run build && npm start`.
+Like the other apps it uses **mock data in the browser** (`dobara/lib/store.tsx`). Payments, the delivery map and the NGO orders are demos.
 
-## Current state (read this first)
+## The three apps and Supabase
 
-- All data is **demo data kept in the browser** (`localStorage`). Nothing is shared between devices yet. That layer lives in `dobara/lib/store.tsx` and is meant to be swapped for Supabase. See `docs/SUPABASE.md`.
-- Payments are **not real**: cash on pickup or delivery, and a "demo" donation payment. No money moves.
-- The delivery map and rider are a **front-end mock-up**.
-- NGO orders, reviews and the rider are **sample data**.
-- Some food photos came from stock/blog sources and include watermarks. Replace them before any public launch.
+| App | Where | Role |
+|---|---|---|
+| Customer app | `dobara/` | `customer` |
+| Restaurant partner portal | `index.html`, `js/`, `css/`, `data/` | `vendor` |
+| NGO page | `ngo.html` | `ngo` |
+| Delivery partner app | `deliver/` | `rider` |
 
-## Screens (customer app)
-
-Splash, Home, Restaurant, Food details, Cart, Checkout (pickup / delivery), Orders, Track Order (map), Order Delivered, Donate, Profile, Saved, Help, Select a location, All categories.
-Layouts adapt to phone, tablet and desktop.
+To connect all of them to one shared Supabase project, see [`docs/SUPABASE.md`](docs/SUPABASE.md) and the starting schema in [`supabase/schema.sql`](supabase/schema.sql) (not yet run against a live project).
