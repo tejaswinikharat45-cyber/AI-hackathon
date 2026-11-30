@@ -48,6 +48,7 @@ function readSetting(key) {
 }
 function saveSetting(key, value) {
   try { localStorage.setItem(key, value); } catch (e) { /* storage may be blocked */ }
+  if (typeof Cloud !== "undefined") Cloud.onSave(key, value);   // also save to Supabase (cloud.js)
 }
 
 // Shows a small message at the bottom of the screen
@@ -437,8 +438,21 @@ tabletQuery.addEventListener("change", applyLayoutMode);
 
 // ---------- start ----------
 // Wait until every script has loaded so sections can register themselves first.
+// The small "saved to cloud" label next to the bell
+const CLOUD_TEXT = { connecting: "Connecting…", saving: "Saving…", synced: "Saved to cloud", offline: "Offline: saved on this device", off: "Saved on this device" };
+function paintCloudChip() {
+  const chip = $("#cloud-chip");
+  if (!chip || typeof Cloud === "undefined") return;
+  chip.textContent = CLOUD_TEXT[Cloud.status] || "";
+  chip.dataset.state = Cloud.status;
+}
+document.addEventListener("dobara:cloud", paintCloudChip);
+
 document.addEventListener("DOMContentLoaded", () => {
-  Promise.all([loadData(), ...EXTRA_LOADERS.map((load) => load())])
+  paintCloudChip();
+  // Load the cloud copy of the data first, so every section starts from it
+  const cloudReady = typeof Cloud !== "undefined" ? Cloud.hydrate() : Promise.resolve();
+  cloudReady.then(() => Promise.all([loadData(), ...EXTRA_LOADERS.map((load) => load())]))
   .then(() => {
     renderChrome();
     applyLayoutMode();

@@ -42,6 +42,7 @@
   function saveProfile(p) {
     profile = p;
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) { /* ignore */ }
+    if (typeof Cloud !== "undefined") Cloud.saveNgo(p);   // the NGO is also recorded in Supabase (rp_ngos)
   }
   function toast(message) {
     const el = $("#toast");

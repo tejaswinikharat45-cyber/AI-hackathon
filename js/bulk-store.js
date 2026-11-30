@@ -57,39 +57,107 @@ const BulkStore = (() => {
 
   // ---------- saving and loading ----------
 
+  // Bulk orders live in Supabase (table rp_bulk_orders, one row per order) so the NGO page and
+  // the restaurant portal share them on any device. This browser also keeps a copy (localStorage):
+  // the screen reads that copy instantly, and the copy is brought up to date from Supabase every few seconds.
+  const cloud = typeof Cloud !== "undefined" && Cloud.enabled ? Cloud : null;
+  const pending = new Set();   // order numbers changed here that Supabase has not confirmed yet
+  const POLL_MS = 4000;
+
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ }
   }
   function changed() {
     document.dispatchEvent(new CustomEvent("dobara:bulk-change"));
   }
-  function commit() { save(); changed(); }
+
+  // An order was changed here: keep the local copy, tell the screen, and send the row to Supabase
+  function commit(order) {
+    save();
+    changed();
+    if (cloud && order) sendOrder(order);
+  }
+
+  async function sendOrder(order) {
+    pending.add(order.id);
+    try {
+      await cloud.bulk.save(order);
+      pending.delete(order.id);
+    } catch (error) {
+      console.warn("Could not save the bulk order yet, will retry:", error.message);   // stays pending, retried by pull()
+    }
+  }
 
   function load() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* ignore */ }
     if (saved && Array.isArray(saved.orders)) {
       state = saved;
+    } else if (cloud) {
+      state = { orders: [], nextNo: 2001 };   // the first pull fills it
     } else {
       state = { orders: seedOrders(), nextNo: 2004 };
       save();
     }
   }
 
-  // The other page (or tab) saved something: reload and tell the screen
-  window.addEventListener("storage", (event) => {
-    if (event.key !== KEY) return;
-    load();
-    changed();
-  });
+  // Brings this browser up to date with Supabase. Returns true if anything changed on screen.
+  let pulling = false;
+  async function pull() {
+    if (!cloud || pulling || claiming.size) return false;
+    pulling = true;
+    try {
+      for (const id of [...pending]) {                       // first retry anything that did not get saved
+        const mine = get(id);
+        if (mine) { await cloud.bulk.save(mine); }
+        pending.delete(id);
+      }
+      let remote = await cloud.bulk.list();
+      if (!remote.length && !(await cloud.bulk.seededFlag())) {   // very first run: add the sample orders once
+        const seeds = seedOrders();
+        await cloud.bulk.saveMany(seeds);
+        await cloud.bulk.setSeeded();
+        remote = seeds;
+      }
+      const before = JSON.stringify(state.orders);
+      const byId = new Map(remote.map((o) => [o.id, o]));
+      const merged = [];
+      byId.forEach((theirs, id) => {
+        const mine = get(id);
+        merged.push(mine && (pending.has(id) || (mine.updatedAt || 0) >= (theirs.updatedAt || 0)) ? mine : theirs);
+      });
+      state.orders.forEach((mine) => { if (!byId.has(mine.id) && pending.has(mine.id)) merged.push(mine); });   // new here, not saved yet
+      state.orders = merged;
+      state.nextNo = Math.max(state.nextNo || 2001, ...state.orders.map((o) => Number(String(o.id).replace(/\D/g, "")) + 1 || 0));
+      const after = JSON.stringify(state.orders);
+      if (before !== after) { save(); changed(); return true; }
+    } catch (error) {
+      console.warn("Could not reach Supabase for bulk orders:", error.message);
+    } finally {
+      pulling = false;
+    }
+    return false;
+  }
+
+  function startSync() {
+    if (!cloud) {
+      // No cloud: the other tab saves into the same browser storage, so listen for that instead
+      window.addEventListener("storage", (event) => { if (event.key === KEY) { load(); changed(); } });
+      return;
+    }
+    pull();
+    setInterval(() => { if (!document.hidden) pull(); }, POLL_MS);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+  }
 
   // ---------- the food the NGO can choose from (the restaurant's active listings) ----------
 
   let catalogCache = null;
 
   async function loadCatalog() {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(LISTINGS_KEY)); } catch (e) { /* ignore */ }
+    // The restaurant's listings come from Supabase (this browser's copy is the fallback)
+    let saved = cloud ? await cloud.fetchListings() : null;
+    if (!saved) { try { saved = JSON.parse(localStorage.getItem(LISTINGS_KEY)); } catch (e) { /* ignore */ } }
     let list = saved;
     // The sample data also tells us each dish's photo, in case the saved copy has none
     const seedPhotos = {};
@@ -164,7 +232,7 @@ const BulkStore = (() => {
     return "";
   };
   const fail = (error) => ({ ok: false, error });
-  const done = (o) => { commit(); return { ok: true, order: o }; };
+  const done = (o) => { commit(o); return { ok: true, order: o }; };
 
   // The NGO sends a request
   function create(data) {
@@ -183,8 +251,33 @@ const BulkStore = (() => {
       events: [{ status: "requested", at: now, note: "" }], messages: [], code: "", collected: null, completed: null, reason: ""
     };
     state.orders.push(o);
-    commit();
+    save();
+    changed();
+    if (cloud) claim(o);
     return { ok: true, order: o };
+  }
+
+  // Saves a brand-new order in Supabase. If another NGO just took the same order number, use the next free one.
+  const claiming = new Set();
+  async function claim(o) {
+    claiming.add(o.id);
+    pending.add(o.id);
+    try {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        if (await cloud.bulk.insertNew(o)) { pending.delete(o.id); return; }
+        const remote = await cloud.bulk.list();
+        const taken = remote.map((r) => Number(String(r.id).replace(/\D/g, "")));
+        const next = Math.max(...taken, ...state.orders.filter((x) => x !== o).map((x) => Number(String(x.id).replace(/\D/g, "")))) + 1;
+        pending.delete(o.id); claiming.delete(o.id);
+        o.id = `BK-${next}`;
+        claiming.add(o.id); pending.add(o.id);
+        save(); changed();
+      }
+    } catch (error) {
+      console.warn("Could not save the new bulk order yet, will retry:", error.message);   // stays pending
+    } finally {
+      claiming.delete(o.id);
+    }
   }
 
   // The restaurant replies. If it changes quantities or the price type, the NGO must agree first.
@@ -304,7 +397,10 @@ const BulkStore = (() => {
   // Start again with the sample data (used by the "reset demo" link)
   function reset() {
     state = { orders: seedOrders(), nextNo: 2004 };
-    commit();
+    pending.clear();
+    save();
+    changed();
+    if (cloud) cloud.bulk.clear().then(() => cloud.bulk.saveMany(state.orders)).catch((e) => console.warn("Could not reset in Supabase:", e.message));
   }
 
   // ---------- sample orders (so the section is not empty the first time) ----------
@@ -352,11 +448,12 @@ const BulkStore = (() => {
   }
 
   load();
+  startSync();
 
   return {
     STATUS, STEPS, ACTIVE, PURPOSES, VEHICLES, NGO_RATE, MEALS_PER_UNIT,
     loadCatalog, catalog, all, get, forNgo, isActive, counts, needsRestaurant, impact,
-    create, respond, decline, ngoAccept, ngoDeclineOffer, cancel, startPreparing, markReady, handover, complete, message, reset,
+    pull, create, respond, decline, ngoAccept, ngoDeclineOffer, cancel, startPreparing, markReady, handover, complete, message, reset,
     mealsOf, requestedUnits, confirmedUnits, lineQty, unitPriceFor, totalOf, listedValue, kgOf, estimatedKg, unitName, isoDate
   };
 })();

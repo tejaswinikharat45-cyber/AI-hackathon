@@ -186,6 +186,12 @@
 .bk-card-actions .btn { width: 100%; }
 .bk-foot { margin-top: 18px; text-align: center; font-weight: 600; font-size: 13.5px; }
 
+.cloud-chip { margin-left: auto; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); white-space: nowrap; }
+.cloud-chip:empty { display: none; }
+.cloud-chip[data-state="synced"] { background: var(--sage-light); border-color: var(--sage); }
+.cloud-chip[data-state="offline"] { background: var(--light-orange); border-color: var(--soft-orange); }
+.cloud-chip + .bell-wrap { margin-left: 10px; }
+@media (max-width: 767px) { .cloud-chip { font-size: 11px; padding: 4px 8px; } }
 .bk-nav-badge { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--orange); color: var(--forest); font-size: 12.5px; font-weight: 800; text-align: center; }
 .collapsed .bk-nav-badge { position: absolute; top: 6px; right: 8px; min-width: 18px; padding: 0 5px; font-size: 11px; }
 .nav-link { position: relative; }
