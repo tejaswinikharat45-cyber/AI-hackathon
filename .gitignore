@@ -1,0 +1,25 @@
+# This repository publishes ONLY the Dobara project.
+# Everything at the top level is ignored unless it is listed below.
+/*
+!/.gitignore
+!/README.md
+!/dobara/
+!/docs/
+!/supabase/
+
+# Secrets: never commit these (anywhere)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local tooling and build output (anywhere)
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+.next/
+out/
+dist/
