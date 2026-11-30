@@ -25,6 +25,7 @@ DP.Ops = (function () {
     const o = a.ops;
     if (!Array.isArray(o.orderList)) o.orderList = [];   // older saved state
     if (!Array.isArray(o.payouts)) o.payouts = [];
+    if (DP.Demo) DP.Demo.ensure(a, o);   // showcase data for the demo partner only
     if (o.day !== dayKey()) { o.day = dayKey(); o.ms = 0; o.since = o.online ? Date.now() : null; o.today = { deliveries: 0, earnings: 0 }; }
     return o;
   }
@@ -34,6 +35,7 @@ DP.Ops = (function () {
     if (v === o.online) return;
     if (v) { o.online = true; o.since = Date.now(); }
     else { o.ms = onlineMs(o); o.online = false; o.since = null; }
+    if (DP.Demo) DP.Demo.onOnline(o, v);
     DP.Store.flush();
   }
   const fmtTime = (ms) => { const m = Math.floor(ms / 60000); return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`; };
@@ -114,13 +116,13 @@ OPS.home = function (a) {
       <div class="o-card sum"><strong>${DP.Ops.rupees(tdy.total)}</strong><span>Earnings</span></div>
       <div class="o-card sum"><strong data-online-time>${DP.Ops.fmtTime(DP.Ops.onlineMs(o))}</strong><span>Online Time</span></div></div>
     ${DP.isDev && o.orderList.some((x) => x.mock) ? '<p class="o-note">Includes demo data.</p>' : ""}</section>`;
-  const act = DP.Orders.active(o)[0];
-  const activity = act ? `<section class="o-card activity" id="activity" aria-labelledby="act-t">
-    <h2 id="act-t">Active delivery</h2>
-    <div class="act-order"><div class="act-top"><strong>${esc(act.orderId)}</strong>${DP.Orders.chip(act.status)}</div>
+  const acts = DP.Orders.active(o).slice().reverse();   // oldest accepted first
+  const activity = acts.length ? `<section class="o-card activity" id="activity" aria-labelledby="act-t">
+    <h2 id="act-t">${acts.length > 1 ? "Active deliveries" : "Active delivery"}</h2>
+    ${acts.map((act) => `<div class="act-order"><div class="act-top"><strong>${esc(act.orderId)}</strong>${DP.Orders.chip(act.status)}</div>
       <p class="act-rest">${esc(act.restaurantName)}</p>
       <p class="act-route">${esc(act.pickupArea)} ${ico("i-arrow")} ${esc(act.deliveryArea)}</p>
-      <a class="btn btn-soft btn-block" href="#/app/order/${esc(act.orderId)}">View Order</a></div></section>` : `<section class="o-card activity" id="activity" aria-labelledby="act-t">
+      <div class="act-btns"><a class="btn btn-primary" href="#/app/navigate/${esc(act.orderId)}">${act.status === "accepted" ? "Start delivery" : "Continue delivery"}</a><a class="btn btn-soft" href="#/app/order/${esc(act.orderId)}">View Order</a></div></div>`).join("")}</section>` :`<section class="o-card activity" id="activity" aria-labelledby="act-t">
     <h2 id="act-t">Current activity</h2>
     <div class="empty-mini"><span class="e-ico">${ico(on ? "i-bolt" : "i-clock")}</span><div>
       <strong>${on ? "You're ready to go!" : "You're currently offline."}</strong>
@@ -128,7 +130,7 @@ OPS.home = function (a) {
   const q = [["orders", "My Orders", "i-clipboard"], ["earnings", "Earnings", "i-coin"], ["support", "Support", "i-headset"], ["profile", "Profile", "i-user"]]
     .map(([r, l, i]) => `<a class="quick-i" href="#/app/${r}">${ico(i)}<span>${l}</span></a>`).join("");
   return `<section class="o-greet"><h2 class="greet-h">${greet()}${name ? ", " + esc(name) : ""}</h2><p>Ready to deliver good food?</p></section>
-    ${avail}${activity}${summary}
+    ${avail}${on && DP.Demo ? DP.Demo.offerCard(o) : ""}${activity}${summary}
     <section class="o-sec" aria-labelledby="q-t"><h2 id="q-t">Quick Access</h2><div class="quick">${q}</div></section>
     <section class="brand-msg">${ico("i-leaf")}<div><strong>Good food. Second chances.</strong><p>You're helping good food find a new home.</p></div></section>`;
 };
@@ -193,13 +195,13 @@ OPS.notifications = function (a) {
 };
 
 SC.opsTitles = { home: "Home", orders: "My Orders", order: "Order details", earnings: "Earnings", transaction: "Transaction details", payout: "Payout details", profile: "Profile", support: "Help & Support", settings: "Settings", help: "Help & FAQs", notifications: "Notifications",
-  helpcat: "Help category", newticket: "Raise a ticket", ticketdone: "Ticket submitted", tickets: "My Support Requests", ticket: "Ticket details" };
+  navigate: "Delivery navigation", helpcat: "Help category", newticket: "Raise a ticket", ticketdone: "Ticket submitted", tickets: "My Support Requests", ticket: "Ticket details" };
 const SUPPORT_PAGES = ["helpcat", "newticket", "ticketdone", "tickets", "ticket"];
 SC.ops = function (page, arg) {
   const a = DP.Store.acct();
   const main = ["home", "orders", "earnings", "profile"];
-  const shellPage = page === "order" ? "orders" : ["transaction", "payout"].includes(page) ? "earnings" : SUPPORT_PAGES.includes(page) ? "support" : page;
-  const back = main.includes(page) || ["order", "transaction", "payout", "help", ...SUPPORT_PAGES].includes(page) ? "" : `<a class="back o-back" href="#/app/home">${ico("i-back")} Home</a>`;
+  const shellPage = page === "order" ? "orders" : ["transaction", "payout"].includes(page) ? "earnings" : SUPPORT_PAGES.includes(page) ? "support" : page === "navigate" ? "orders" : page;
+  const back = main.includes(page) || ["order", "transaction", "payout", "help", "navigate", ...SUPPORT_PAGES].includes(page) ? "" : `<a class="back o-back" href="#/app/home">${ico("i-back")} Home</a>`;
   return opsShell(shellPage, SC.opsTitles[page] || "Home", back + (OPS[page] || OPS.home)(a, arg));
 };
 

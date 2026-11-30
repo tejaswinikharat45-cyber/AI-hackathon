@@ -176,6 +176,8 @@ DP.dev = {
         <div class="dev-btns"><button type="button" data-act="dev-earn-enable">Enable / reset mock earnings</button><button type="button" data-act="dev-earn-disable">Disable (empty state)</button>
         <button type="button" data-act="dev-earn-payouts-reset">Reset mock payouts</button><button type="button" data-act="dev-earn-payouts-clear">Remove payouts</button></div>
         ${pays.map((p) => `<label class="dl">Status of ${p.payoutId}<select data-dev="payout-status" data-id="${p.payoutId}">${["paid", "processing", "pending"].map((k) => `<option value="${k}" ${p.status === k ? "selected" : ""}>${DP.Earnings.PAYOUT_LABEL[k]}</option>`).join("")}</select></label>`).join("")}`;
+      if (DP.Demo && DP.Demo.isDemo(a)) body += `<h3>Farhan showcase</h3><p class="tiny">Order history, earnings and incoming requests for presentations.</p>
+        <div class="dev-btns"><button type="button" data-act="dev-demo-reseed">Reset showcase data</button></div>`;
       const tks = a.ops && a.ops.support ? a.ops.support.tickets : [];
       body += `<h3>Support demo data</h3><p class="tiny">Tickets are empty unless you load samples.</p>
         <div class="dev-btns"><button type="button" data-act="dev-sup-load">Load sample tickets</button><button type="button" data-act="dev-sup-clear">Clear (empty state)</button><button type="button" data-act="dev-sup-fb">Reset FAQ feedback</button></div>
